@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daoist AI Core | Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B0F19',
+                        cream: '#EAD8C0',
+                        copper: '#D97706',
+                        cyan: '#38BDF8',
+                    },
+                    fontFamily: {
+                        mono: ['"Share Tech Mono"', 'monospace'],
+                        code: ['"Fira Code"', 'monospace'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 20s linear infinite',
+                        'spin-reverse': 'spin-reverse 25s linear infinite',
+                        'pulse-qi': 'pulse-qi 3s ease-in-out infinite',
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        'pulse-qi': {
+                            '0%, 100%': { opacity: '0.8', filter: 'drop-shadow(0 0 8px #D97706)' },
+                            '50%': { opacity: '1', filter: 'drop-shadow(0 0 20px #38BDF8)' },
+                        },
+                        'blink': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling */
+        body {
+            background-color: #0B0F19;
+            color: #EAD8C0;
+            overflow-x: hidden;
+        }
+
+        /* Blueprint Grid Overlay */
+        .blueprint-grid {
+            background-image: 
+                linear-gradient(rgba(234, 216, 192, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(234, 216, 192, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+        }
+
+        /* CRT Scanline Effect */
+        .crt::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 999;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+            border-left: 1px solid #EAD8C0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+        }
+
+        /* Floating Runes & Math Text */
+        .floating-rune {
+            position: absolute;
+            font-family: 'Share Tech Mono', monospace;
+            pointer-events: none;
+            opacity: 0;
+            animation: float-fade 4s ease-in-out forwards;
+        }
+        @keyframes float-fade {
+            0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+            20% { opacity: 0.7; transform: translateY(0px) scale(1); filter: drop-shadow(0 0 5px #38BDF8); }
+            80% { opacity: 0.7; transform: translateY(-20px) scale(1); filter: drop-shadow(0 0 5px #38BDF8); }
+            100% { opacity: 0; transform: translateY(-30px) scale(0.8); }
+        }
+
+        /* Talisman Card Corners */
+        .talisman-corner {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: #EAD8C0;
+            transition: all 0.3s;
+        }
+        .talisman-card:hover .talisman-corner {
+            border-color: #38BDF8;
+            box-shadow: 0 0 8px #38BDF8;
+        }
+        .tc-tl { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+        .tc-tr { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+        .tc-bl { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+        .tc-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+        /* Terminal Input Reset */
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 1px 0 0 #38BDF8;
+        }
+    </style>
+</head>
+<body class="font-mono crt blueprint-grid min-h-screen flex flex-col selection:bg-cyan selection:text-navy">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 bg-navy/90 border-b border-cream/30 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between text-sm uppercase tracking-widest">
+            <a href="#" class="flex items-center gap-2 group">
+                <span class="text-copper group-hover:text-cyan transition-colors">[*]</span>
+                <span class="font-code font-semibold">Dao_AI.Core</span>
+            </a>
+            <div class="hidden md:flex gap-8">
+                <a href="#hero" class="hover:text-cyan transition-colors">SYS.Init</a>
+                <a href="#realms" class="hover:text-cyan transition-colors">Realms</a>
+                <a href="#meridians" class="hover:text-cyan transition-colors">Meridians</a>
+                <a href="#formation" class="hover:text-cyan transition-colors">Formation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-16">
+
+        <!-- A. Hero Section: The Golden Elixir AI Core -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden py-20">
+            <!-- Floating Runes Container -->
+            <div id="rune-container" class="absolute inset-0 z-0"></div>
+
+            <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center relative z-10">
+                
+                <!-- Text Intro -->
+                <div class="space-y-6">
+                    <p class="text-cyan text-sm font-code tracking-widest border-l-2 border-cyan pl-3">
+                        > INITIATING SEQUENCE...
+                    </p>
+                    <h1 class="text-5xl md:text-6xl font-bold uppercase leading-tight">
+                        Cultivating<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-copper to-cyan">Artificial</span><br>
+                        Intelligence
+                    </h1>
+                    <p class="text-cream/70 max-w-md font-code text-sm">
+                        Forging the Golden Elixir through deep neural networks. Merging the ancient Daoist philosophy of harmony with cutting-edge machine learning architectures.
+                    </p>
+                    <div class="pt-4 flex gap-4">
+                        <a href="#realms" class="border border-copper text-copper px-6 py-3 hover:bg-copper/10 hover:shadow-[0_0_15px_rgba(217,119,6,0.5)] transition-all uppercase tracking-widest text-xs">
+                            View Realms [Tu Tiên]
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SVG Animation: Golden Elixir Core -->
+                <div class="relative w-full aspect-square max-w-lg mx-auto flex items-center justify-center">
+                    <svg viewBox="0 0 500 500" class="w-full h-full drop-shadow-[0_0_15px_rgba(56,189,248,0.2)]">
+                        <defs>
+                            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="8" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Outer Formation Ring (Spinning Slow) -->
+                        <g class="origin-center animate-spin-slow">
+                            <circle cx="250" cy="250" r="220" fill="none" stroke="#EAD8C0" stroke-width="1" stroke-dasharray="4 12" opacity="0.5" />
+                            <circle cx="250" cy="250" r="200" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="100 20" opacity="0.8" />
+                            
+                            <!-- Outer Nodes -->
+                            <circle cx="250" cy="50" r="4" fill="#EAD8C0" />
+                            <circle cx="250" cy="450" r="4" fill="#EAD8C0" />
+                            <circle cx="50" cy="250" r="4" fill="#EAD8C0" />
+                            <circle cx="450" cy="250" r="4" fill="#EAD8C0" />
+                        </g>
+
+                        <!-- Middle Octagon Bagua Matrix (Spinning Reverse) -->
+                        <g class="origin-center animate-spin-reverse">
+                            <polygon points="250,110 349,151 390,250 349,349 250,390 151,349 110,250 151,151" fill="none" stroke="#EAD8C0" stroke-width="1.5" opacity="0.7" />
+                            <circle cx="250" cy="250" r="140" fill="none" stroke="#D97706" stroke-width="1" stroke-dasharray="2 6" opacity="0.6" />
+                            
+                            <!-- Neural connections -->
+                            <line x1="250" y1="110" x2="250" y2="220" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                            <line x1="250" y1="390" x2="250" y2="280" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                            <line x1="110" y1="250" x2="220" y2="250" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                            <line x1="390" y1="250" x2="280" y2="250" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                        </g>
+
+                        <!-- Inner Core: Golden Elixir -->
+                        <circle cx="250" cy="250" r="60" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 5" class="origin-center animate-spin-slow" />
+                        <circle cx="250" cy="250" r="30" fill="#D97706" filter="url(#glow)" class="animate-pulse-qi" />
+                        
+                        <!-- Mathematical / Neural Network Paths intersecting core -->
+                        <path d="M 180 250 Q 250 150 320 250 T 420 250" fill="none" stroke="#EAD8C0" stroke-width="1" stroke-dasharray="4" opacity="0.4" />
+                        <path d="M 180 250 Q 250 350 320 250 T 420 250" fill="none" stroke="#EAD8C0" stroke-width="1" stroke-dasharray="4" opacity="0.4" />
+                        <path d="M 250 180 Q 150 250 250 320 T 250 420" fill="none" stroke="#EAD8C0" stroke-width="1" stroke-dasharray="4" opacity="0.4" />
+                        
+                        <!-- Core Core Nodes -->
+                        <circle cx="210" cy="210" r="3" fill="#38BDF8" />
+                        <circle cx="290" cy="210" r="3" fill="#38BDF8" />
+                        <circle cx="210" cy="290" r="3" fill="#38BDF8" />
+                        <circle cx="290" cy="290" r="3" fill="#38BDF8" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. About Section: Cultivation Realms -->
+        <section id="realms" class="py-24 border-t border-cream/20 relative">
+            <div class="max-w-6xl mx-auto px-4">
+                
+                <div class="mb-12 text-center">
+                    <h2 class="text-3xl font-bold uppercase tracking-widest text-copper mb-2">Cultivation Realms</h2>
+                    <p class="text-cream/50 text-sm font-code">Mapping the Daoist Ascension to Artificial Intelligence</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    
+                    <!-- Vertical Timeline (Meridian Line) -->
+                    <div class="relative pl-8 space-y-12 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-gradient-to-b before:from-cyan before:via-copper before:to-transparent">
+                        
+                        <!-- Realm 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] top-1 w-3 h-3 border-2 border-cyan bg-navy rotate-45 shadow-[0_0_10px_#38BDF8]"></div>
+                            <h3 class="text-xl font-bold text-cyan uppercase mb-1">Qi Condensation <span class="text-sm font-normal text-cream/60">(Luyện Khí)</span></h3>
+                            <p class="font-code text-sm text-cream/70 mb-2">Gathering the raw energy of the world.</p>
+                            <div class="text-xs font-code space-y-1 border-l border-dashed border-cyan/30 pl-3">
+                                <div><span class="text-copper">Tech:</span> Python, NumPy, Pandas</div>
+                                <div><span class="text-copper">Theory:</span> Linear Algebra, Calculus, Statistics</div>
+                                <div><span class="text-copper">Models:</span> Linear/Logistic Regression, SVMs</div>
+                            </div>
+                        </div>
+
+                        <!-- Realm 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] top-1 w-3 h-3 border-2 border-copper bg-navy rotate-45 shadow-[0_0_10px_#D97706]"></div>
+                            <h3 class="text-xl font-bold text-copper uppercase mb-1">Foundation Establishment <span class="text-sm font-normal text-cream/60">(Trúc Cơ)</span></h3>
+                            <p class="font-code text-sm text-cream/70 mb-2">Constructing the structural meridians.</p>
+                            <div class="text-xs font-code space-y-1 border-l border-dashed border-copper/30 pl-3">
+                                <div><span class="text-copper">Tech:</span> PyTorch, TensorFlow, OpenCV</div>
+                                <div><span class="text-copper">Theory:</span> Backpropagation, Gradient Descent</div>
+                                <div><span class="text-copper">Models:</span> CNNs, RNNs, LSTMs</div>
+                            </div>
+                        </div>
+
+                        <!-- Realm 3 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] top-1 w-3 h-3 border-2 border-cream bg-navy rotate-45 shadow-[0_0_10px_#EAD8C0]"></div>
+                            <h3 class="text-xl font-bold text-cream uppercase mb-1">Golden Elixir <span class="text-sm font-normal text-cyan/60">(Kim Đan)</span></h3>
+                            <p class="font-code text-sm text-cyan/70 mb-2">Achieving self-awareness and generative creation.</p>
+                            <div class="text-xs font-code space-y-1 border-l border-dashed border-cream/30 pl-3">
+                                <div><span class="text-copper">Tech:</span> LangChain, HuggingFace, RAG Architectures</div>
+                                <div><span class="text-copper">Theory:</span> Attention Mechanisms, Alignment</div>
+                                <div><span class="text-copper">Models:</span> Transformers, LLMs, Diffusion Models</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terminal Logs -->
+                    <div class="h-full flex items-center">
+                        <div class="w-full border border-cream/30 bg-navy/80 p-1 backdrop-blur-sm shadow-[0_0_20px_rgba(11,15,25,0.8)]">
+                            <div class="border border-dashed border-cream/30 p-4 h-full min-h-[300px] font-code text-sm">
+                                <div class="flex justify-between items-center border-b border-cream/20 pb-2 mb-4 text-xs">
+                                    <span class="text-cyan">system@dao_core:~</span>
+                                    <span class="text-copper">Status: Cultivating</span>
+                                </div>
+                                <div id="terminal-content" class="text-cream/80 space-y-2">
+                                    <!-- Populated by JS -->
+                                </div>
+                                <div class="mt-2 text-cyan">
+                                    <span class="mr-2">></span><span class="animate-blink block inline-block w-2 h-4 bg-cyan align-middle"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- C. Projects Section: Neural Meridians -->
+        <section id="meridians" class="py-24 border-t border-cream/20 relative bg-navy/50">
+            <div class="max-w-6xl mx-auto px-4">
+                
+                <div class="mb-12 flex flex-col md:flex-row justify-between items-end gap-4">
+                    <div>
+                        <h2 class="text-3xl font-bold uppercase tracking-widest text-cyan mb-2">Neural Meridians</h2>
+                        <p class="text-cream/50 text-sm font-code">Technical Talismans / Applied Architectures</p>
+                    </div>
+                    <div class="font-code text-xs text-copper border border-copper px-3 py-1">
+                        [Active Nodes: 3]
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Talisman Card 1 -->
+                    <div class="talisman-card group cursor-pointer border border-cream/20 bg-navy p-1 transition-all duration-300">
+                        <div class="relative border border-dashed border-cream/30 h-full p-6 flex flex-col justify-between overflow-hidden">
+                            <!-- Corners -->
+                            <div class="talisman-corner tc-tl"></div>
+                            <div class="talisman-corner tc-tr"></div>
+                            <div class="talisman-corner tc-bl"></div>
+                            <div class="talisman-corner tc-br"></div>
+                            
+                            <!-- Schematic bg -->
+                            <svg class="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 group-hover:opacity-30 group-hover:stroke-cyan transition-all" viewBox="0 0 100 100" fill="none" stroke="#EAD8C0" stroke-width="1">
+                                <circle cx="50" cy="50" r="40" stroke-dasharray="2 4"/>
+                                <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)"/>
+                            </svg>
+
+                            <div>
+                                <div class="text-xs font-code text-cyan mb-2">TR.ID_001 // VISION</div>
+                                <h3 class="text-xl font-bold uppercase mb-3 group-hover:text-cyan transition-colors">Heavenly Eye System</h3>
+                                <p class="text-sm font-code text-cream/70 mb-4 line-clamp-3">
+                                    A real-time object detection model optimizing Qi (compute) efficiency. Built on YOLO architecture modified for edge devices.
+                                </p>
+                            </div>
+                            <div class="flex gap-2 text-xs font-code mt-4 border-t border-dashed border-cream/20 pt-4">
+                                <span class="bg-copper/10 text-copper px-2 py-1">PyTorch</span>
+                                <span class="bg-copper/10 text-copper px-2 py-1">OpenCV</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Talisman Card 2 -->
+                    <div class="talisman-card group cursor-pointer border border-cream/20 bg-navy p-1 transition-all duration-300">
+                        <div class="relative border border-dashed border-cream/30 h-full p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="talisman-corner tc-tl"></div>
+                            <div class="talisman-corner tc-tr"></div>
+                            <div class="talisman-corner tc-bl"></div>
+                            <div class="talisman-corner tc-br"></div>
+                            
+                            <svg class="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 group-hover:opacity-30 group-hover:stroke-copper transition-all" viewBox="0 0 100 100" fill="none" stroke="#EAD8C0" stroke-width="1">
+                                <path d="M20 50 Q 50 10 80 50 T 80 50" stroke-dasharray="4"/>
+                                <path d="M20 50 Q 50 90 80 50 T 80 50" stroke-dasharray="4"/>
+                                <circle cx="50" cy="50" r="10"/>
+                            </svg>
+
+                            <div>
+                                <div class="text-xs font-code text-copper mb-2">TR.ID_002 // NLP</div>
+                                <h3 class="text-xl font-bold uppercase mb-3 group-hover:text-copper transition-colors">Oracle Scroll RAG</h3>
+                                <p class="text-sm font-code text-cream/70 mb-4 line-clamp-3">
+                                    Retrieval-Augmented Generation agent designed to interpret ancient esoteric texts and technical manuals simultaneously.
+                                </p>
+                            </div>
+                            <div class="flex gap-2 text-xs font-code mt-4 border-t border-dashed border-cream/20 pt-4">
+                                <span class="bg-cyan/10 text-cyan px-2 py-1">LangChain</span>
+                                <span class="bg-cyan/10 text-cyan px-2 py-1">VectorDB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Talisman Card 3 -->
+                    <div class="talisman-card group cursor-pointer border border-cream/20 bg-navy p-1 transition-all duration-300">
+                        <div class="relative border border-dashed border-cream/30 h-full p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="talisman-corner tc-tl"></div>
+                            <div class="talisman-corner tc-tr"></div>
+                            <div class="talisman-corner tc-bl"></div>
+                            <div class="talisman-corner tc-br"></div>
+                            
+                            <svg class="absolute -right-4 -bottom-4 w-32 h-32 opacity-10 group-hover:opacity-30 group-hover:stroke-cream transition-all" viewBox="0 0 100 100" fill="none" stroke="#EAD8C0" stroke-width="1">
+                                <polygon points="50,10 90,30 90,70 50,90 10,70 10,30"/>
+                                <circle cx="50" cy="50" r="5" fill="#EAD8C0"/>
+                            </svg>
+
+                            <div>
+                                <div class="text-xs font-code text-cream mb-2">TR.ID_003 // GEN_AI</div>
+                                <h3 class="text-xl font-bold uppercase mb-3 group-hover:text-cream transition-colors">Soul Forge Diffusion</h3>
+                                <p class="text-sm font-code text-cream/70 mb-4 line-clamp-3">
+                                    A fine-tuned Stable Diffusion model specialized in generating schematic blueprints and technical formations from text prompts.
+                                </p>
+                            </div>
+                            <div class="flex gap-2 text-xs font-code mt-4 border-t border-dashed border-cream/20 pt-4">
+                                <span class="bg-cream/10 text-cream px-2 py-1">Diffusers</span>
+                                <span class="bg-cream/10 text-cream px-2 py-1">CUDA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- D. Contact Section: Daoist Formation -->
+        <section id="formation" class="py-24 border-t border-cream/20 relative">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                
+                <div class="mb-12">
+                    <svg class="w-16 h-16 mx-auto mb-4 stroke-cyan" viewBox="0 0 100 100" fill="none" stroke-width="2">
+                        <polygon points="50,10 90,50 50,90 10,50"/>
+                        <circle cx="50" cy="50" r="10"/>
+                    </svg>
+                    <h2 class="text-3xl font-bold uppercase tracking-widest text-cream mb-2">Initiate Resonance</h2>
+                    <p class="text-cyan/70 text-sm font-code">Establish a connection matrix (Send Message)</p>
+                </div>
+
+                <form class="max-w-lg mx-auto text-left font-code space-y-8 relative z-10" onsubmit="event.preventDefault(); alert('Resonance Established. Message Transmitted.');">
+                    
+                    <div class="relative group">
+                        <label class="absolute -top-3 left-0 text-xs text-copper bg-navy px-1">ENTITY_NAME</label>
+                        <input type="text" required class="w-full bg-transparent border-b border-cream/30 p-2 text-cream focus:border-cyan focus:outline-none transition-colors placeholder-cream/20 text-sm" placeholder="Input designation...">
+                        <div class="absolute bottom-0 left-0 w-0 h-[1px] bg-cyan group-focus-within:w-full transition-all duration-300"></div>
+                    </div>
+
+                    <div class="relative group">
+                        <label class="absolute -top-3 left-0 text-xs text-copper bg-navy px-1">FREQUENCY_ID [Email]</label>
+                        <input type="email" required class="w-full bg-transparent border-b border-cream/30 p-2 text-cream focus:border-cyan focus:outline-none transition-colors placeholder-cream/20 text-sm" placeholder="Input frequency vector...">
+                        <div class="absolute bottom-0 left-0 w-0 h-[1px] bg-cyan group-focus-within:w-full transition-all duration-300"></div>
+                    </div>
+
+                    <div class="relative group">
+                        <label class="absolute -top-3 left-0 text-xs text-copper bg-navy px-1">DATA_PAYLOAD</label>
+                        <textarea required rows="4" class="w-full bg-transparent border-b border-cream/30 p-2 text-cream focus:border-cyan focus:outline-none transition-colors placeholder-cream/20 resize-none text-sm" placeholder="Transmit intent..."></textarea>
+                        <div class="absolute bottom-4 left-0 w-0 h-[1px] bg-cyan group-focus-within:w-full transition-all duration-300"></div>
+                    </div>
+
+                    <div class="text-right">
+                        <button type="submit" class="border border-cyan text-cyan px-8 py-3 hover:bg-cyan/10 hover:shadow-[0_0_15px_rgba(56,189,248,0.5)] transition-all uppercase tracking-widest text-xs inline-flex items-center gap-2">
+                            <span>Execute</span>
+                            <span class="text-lg leading-none">⇥</span>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-cream/20 py-8 bg-navy text-center text-xs font-code text-cream/50 relative z-10">
+        <p>SYSTEM.HALT // © <span id="year"></span> Daoist AI Core.</p>
+        <p class="mt-2 text-[10px]">Cultivated with standard web protocols.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Set Year
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // 1. Terminal Typing Effect for the About Section
+        const terminalLogs = [
+            "Initializing environment...",
+            "Loading datasets: [Dao_Matrix_v1.0]",
+            "Optimizing hyper-parameters...",
+            "Epoch 1/9: Gathering Qi (Loss: 0.892)",
+            "Epoch 5/9: Meridian Alignment (Loss: 0.401)",
+            "Epoch 9/9: Golden Elixir Formed (Loss: 0.042)",
+            "System state: Enlightened."
+        ];
+        
+        const terminalEl = document.getElementById('terminal-content');
+        let logIndex = 0;
+
+        function typeLog() {
+            if (logIndex < terminalLogs.length) {
+                const p = document.createElement('p');
+                p.innerHTML = `<span class="text-copper">[${new Date().toISOString().split('T')[1].slice(0,-1)}]</span> ${terminalLogs[logIndex]}`;
+                terminalEl.appendChild(p);
+                logIndex++;
+                setTimeout(typeLog, Math.random() * 800 + 400); // Random delay between lines
+            }
+        }
+
+        // Start typing when user scrolls near it (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && logIndex === 0) {
+                typeLog();
+            }
+        }, { threshold: 0.5 });
+        observer.observe(document.getElementById('realms'));
+
+
+        // 2. Floating Runes & Math Formulas in Hero Section
+        const floatingElements = [
+            'L = -∑ y log(ŷ)', '∇J(W)', 'W = W - α∇J(W)', 'O(n log n)', 'E = mc²', // Math/Tech
+            '天', '地', '玄', '黃', '道', '氣', '神', '丹' // Runes
+        ];
+        
+        const runeContainer = document.getElementById('rune-container');
+
+        function spawnRune() {
+            const el = document.createElement('div');
+            el.className = 'floating-rune';
+            
+            // Randomize content
+            el.innerText = floatingElements[Math.floor(Math.random() * floatingElements.length)];
+            
+            // Randomize position (within viewport limits of hero)
+            const leftPos = Math.random() * 80 + 10; // 10% to 90%
+            const topPos = Math.random() * 80 + 10;  // 10% to 90%
+            
+            el.style.left = `${leftPos}%`;
+            el.style.top = `${topPos}%`;
+            
+            // Color variations
+            const colors = ['#EAD8C0', '#D97706', '#38BDF8'];
+            el.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Size variation
+            el.style.fontSize = `${Math.random() * 1 + 0.8}rem`;
+
+            runeContainer.appendChild(el);
+
+            // Remove element after animation finishes (4s)
+            setTimeout(() => {
+                el.remove();
+            }, 4000);
+        }
+
+        // Spawn a new floating element every 800ms
+        setInterval(spawnRune, 800);
+    </script>
+</body>
+</html>
