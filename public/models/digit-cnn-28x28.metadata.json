@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "name": "MNIST CNN 28x28",
+  "format": "ONNX",
+  "opset": 17,
+  "algorithm": "Conv32-ReLU-Pool-Conv64-ReLU-Pool-Dense128-Softmax10",
+  "input": {
+    "name": "input",
+    "shape": [
+      "batch",
+      1,
+      28,
+      28
+    ],
+    "layout": "NCHW",
+    "dtype": "float32",
+    "valueRange": [
+      0,
+      1
+    ]
+  },
+  "output": {
+    "name": "probabilities",
+    "shape": [
+      "batch",
+      10
+    ],
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "dataset": {
+    "name": "MNIST",
+    "source": "https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz",
+    "sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+    "trainingSamples": 55000,
+    "validationSamples": 5000,
+    "testSamples": 10000
+  },
+  "training": {
+    "seed": 42,
+    "epochsRequested": 10,
+    "epochsCompleted": 6,
+    "batchSize": 128,
+    "optimizer": "Adam(learning_rate=0.001)",
+    "augmentation": "translation=5%, rotation=7.2deg, zoom=5%",
+    "bestValidationAccuracy": 0.991599977016449
+  },
+  "evaluation": {
+    "split": "Official MNIST test set, never used for training or early stopping",
+    "testLoss": 0.026619797572493553,
+    "testAccuracy": 0.9907000064849854,
+    "correctSamples": 9907,
+    "totalSamples": 10000
+  },
+  "onnxValidation": {
+    "runtime": "onnxruntime 1.18.0 / CPUExecutionProvider",
+    "samples": 512,
+    "maximumAbsoluteDifferenceFromKeras": 9.5367431640625e-07,
+    "predictionAgreementWithKeras": 1.0,
+    "officialTestSamples": 10000,
+    "officialTestAccuracy": 0.9907
+  },
+  "artifact": {
+    "path": "/models/digit-cnn-28x28.onnx",
+    "bytes": 1687917,
+    "sha256": "c196a254ea17f3f757c50af4f723e21d053b51fc6c8890e0219fba61cb7387aa"
+  },
+  "generatedAt": "2026-07-19T19:30:43.242232+00:00"
+}

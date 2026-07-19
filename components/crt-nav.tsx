@@ -1,14 +1,18 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import Link from "next/link"
 import { useTheme } from "@/lib/theme-context"
+import { profile } from "@/data/portfolio"
 
 const NAV_ITEMS = [
-  { label: "HOME",    href: "#home" },
-  { label: "WORK",    href: "#work" },
-  { label: "SKILLS",  href: "#skills" },
-  { label: "ABOUT",   href: "#about" },
-  { label: "CONTACT", href: "#contact" },
+  { label: "HOME", href: "/#home" },
+  { label: "PROJECTS", href: "/#projects" },
+  { label: "EXPERIENCE", href: "/#experience" },
+  { label: "RESEARCH", href: "/#research" },
+  { label: "ABOUT", href: "/#about" },
+  { label: "CREDENTIALS", href: "/#credentials" },
+  { label: "CONTACT", href: "/#contact" },
 ]
 
 /* ── Windows XP taskbar nav ───────────────────────────── */
@@ -32,11 +36,11 @@ function XPNav() {
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <span style={{ fontSize: "12px", color: "#FFD700", fontWeight: "bold" }}>⊞</span>
           <span style={{ fontSize: "11px", color: "#FFFFFF", fontWeight: "bold", textShadow: "1px 1px 0 #0A246A" }}>
-            Yadwinder Singh — Product Designer
+            {profile.displayName} — {profile.primaryRole}
           </span>
         </div>
         {/* Window controls */}
-        <div style={{ display: "flex", gap: "2px" }}>
+        <div style={{ display: "flex", gap: "2px" }} aria-hidden="true">
           {["_", "□", "✕"].map((c, i) => (
             <div
               key={i}
@@ -47,7 +51,7 @@ function XPNav() {
                   : "linear-gradient(to bottom, #4A90D8 0%, #3070C0 100%)",
                 border: "1px outset #6AB0F8",
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: "9px", color: "#FFF", cursor: "pointer",
+                fontSize: "9px", color: "#FFF", cursor: "default",
                 fontWeight: "bold",
               }}
             >
@@ -63,6 +67,8 @@ function XPNav() {
           borderBottom: "1px solid #ACA899",
           padding: "1px 4px",
           display: "flex", alignItems: "center", gap: "0",
+          overflowX: "auto",
+          whiteSpace: "nowrap",
         }}
       >
         {NAV_ITEMS.map((item) => (
@@ -73,9 +79,7 @@ function XPNav() {
             style={{
               fontSize: "11px",
               padding: "2px 8px",
-              color: "#000",
               background: active === item.label ? "#316AC5" : "transparent",
-              color2: active === item.label ? "#FFF" : "#000",
               color: active === item.label ? "#FFF" : "#000",
               textDecoration: "none",
               display: "inline-block",
@@ -84,7 +88,7 @@ function XPNav() {
             {item.label.charAt(0) + item.label.slice(1).toLowerCase()}
           </a>
         ))}
-        <div style={{ marginLeft: "auto", fontSize: "11px", color: "#444", padding: "2px 8px" }}>
+        <div className="hidden md:block" style={{ marginLeft: "auto", fontSize: "11px", color: "#444", padding: "2px 8px" }}>
           <span
             style={{
               display: "inline-block",
@@ -106,6 +110,21 @@ function XPNav() {
 /* ── Classic Mac OS 9 menu bar nav ──────────────────────── */
 function MacNav() {
   const [active, setActive] = useState("HOME")
+  const [clock, setClock] = useState("--:--")
+
+  useEffect(() => {
+    const updateClock = () => {
+      setClock(new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }))
+    }
+    const initialTimer = window.setTimeout(updateClock, 0)
+    const interval = window.setInterval(updateClock, 30_000)
+
+    return () => {
+      window.clearTimeout(initialTimer)
+      window.clearInterval(interval)
+    }
+  }, [])
+
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50"
@@ -120,10 +139,13 @@ function MacNav() {
           alignItems: "center",
           gap: "0",
           height: "22px",
+          overflowX: "auto",
+          whiteSpace: "nowrap",
         }}
       >
         {/* Apple menu */}
         <div
+          className="hidden sm:flex"
           style={{
             fontSize: "14px",
             padding: "0 10px",
@@ -151,7 +173,7 @@ function MacNav() {
             alignItems: "center",
           }}
         >
-          Yadwinder.com
+          PHAT_NGUYEN
         </div>
 
         {NAV_ITEMS.map((item) => (
@@ -165,7 +187,6 @@ function MacNav() {
               height: "100%",
               display: "flex",
               alignItems: "center",
-              color: "#000",
               background: active === item.label
                 ? "linear-gradient(to bottom, #0055CC 0%, #0044AA 100%)"
                 : "transparent",
@@ -180,6 +201,7 @@ function MacNav() {
 
         {/* Right: clock */}
         <div
+          className="hidden md:flex"
           style={{
             marginLeft: "auto",
             fontSize: "11px",
@@ -191,7 +213,7 @@ function MacNav() {
             alignItems: "center",
           }}
         >
-          {new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
+          {clock}
         </div>
       </div>
     </nav>
@@ -212,16 +234,16 @@ function CRTNavInner() {
         className="flex items-center justify-between px-6 py-3"
         style={{ background: "rgba(245,237,224,0.96)", backdropFilter: "blur(2px)" }}
       >
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           className="flex items-center gap-3 glow"
           style={{ fontFamily: "VT323, monospace", fontSize: "1.6rem" }}
         >
           <span style={{ color: "var(--crt-brown-bright)" }}>▶</span>
-          YADWINDER.COM
-        </a>
+          PHAT_NGUYEN
+        </Link>
 
-        <div className="hidden md:flex items-center gap-6 text-xs tracking-widest">
+        <div className="hidden md:flex items-center gap-4 text-xs tracking-widest">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.label}
@@ -238,7 +260,7 @@ function CRTNavInner() {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-2 text-xs" style={{ color: "var(--crt-brown-dim)" }}>
+        <div className="hidden xl:flex items-center gap-2 text-xs" style={{ color: "var(--crt-brown-dim)" }}>
           <span
             className="inline-block w-2 h-2 rounded-full"
             style={{
@@ -254,6 +276,8 @@ function CRTNavInner() {
           className="md:hidden text-xs tracking-widest glow-sm"
           onClick={() => setMenuOpen((o) => !o)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           style={{ color: "var(--crt-brown)" }}
         >
           {menuOpen ? "[ CLOSE ]" : "[ MENU ]"}
@@ -262,6 +286,7 @@ function CRTNavInner() {
 
       {menuOpen && (
         <div
+          id="mobile-navigation"
           className="md:hidden px-6 py-4 space-y-3 text-sm tracking-widest"
           style={{ background: "rgba(245,237,224,0.99)", borderTop: "1px solid var(--crt-border-col)" }}
         >

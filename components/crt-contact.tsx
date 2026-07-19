@@ -1,52 +1,27 @@
-"use client"
+import { profile, socialLinks } from "@/data/portfolio"
 
-import { useState } from "react"
+const githubLink = socialLinks.find((link) => link.platform === "github")
+const linkedinLink = socialLinks.find((link) => link.platform === "linkedin")
+const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent("Portfolio inquiry")}`
 
 const INFO_ROWS = [
-  { k: "WEBSITE", v: "yadwinder.com" },
-  { k: "TWITTER", v: "@yadwinder_s" },
-  { k: "DRIBBBLE", v: "dribbble.com/yadwinder" },
-  { k: "LINKEDIN", v: "linkedin.com/in/yadwinder" },
-  { k: "GITHUB", v: "github.com/yadwinder" },
-  { k: "AVAILABILITY", v: "Available from February" },
-]
+  { label: "EMAIL", value: profile.email, href: `mailto:${profile.email}` },
+  { label: "GITHUB", value: "github.com/PhatNT2k5", href: githubLink?.href },
+  { label: "LINKEDIN", value: "Phát Nguyễn", href: linkedinLink?.href },
+  { label: "LOCATION", value: profile.location, href: undefined },
+] as const
 
-const STATUS_BARS = [
-  { name: "AVAILABILITY", val: 100 },
-  { name: "CREATIVE ENERGY", val: 96 },
-  { name: "COFFEE LEVEL", val: 85 },
-  { name: "INBOX", val: 70 },
-]
+const STATUS_ROWS = [
+  { label: "PRIMARY ROLE", value: profile.primaryRole },
+  { label: "CURRENT", value: profile.supportingRole },
+  { label: "FOCUS", value: "CV · OCR · LLM AUTOMATION" },
+  { label: "CONTACT", value: "EMAIL PREFERRED" },
+] as const
 
 export function CRTContact() {
-  const [sent, setSent] = useState(false)
-  const [sending, setSending] = useState(false)
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
-  const [message, setMessage] = useState("")
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setSending(true)
-    setTimeout(() => {
-      setSending(false)
-      setSent(true)
-    }, 1600)
-  }
-
-  function handleReset() {
-    setSent(false)
-    setName("")
-    setEmail("")
-    setMessage("")
-  }
-
   return (
-    <section id="contact" className="px-6 py-24 max-w-6xl mx-auto">
-      <div className="mb-16">
-        <div className="text-xs tracking-[0.3em] glow-dim mb-3">
-          -- SECTION 05 -----------------------------------------------
-        </div>
+    <section id="contact" className="px-6 py-8 md:py-10 max-w-6xl mx-auto">
+      <div className="mb-10 md:mb-12">
         <h2
           className="glow"
           style={{ fontFamily: "VT323, monospace", fontSize: "clamp(2.5rem,6vw,4.5rem)" }}
@@ -54,200 +29,108 @@ export function CRTContact() {
           CONTACT.SH
         </h2>
         <div className="text-xs glow-dim tracking-widest mt-1">
-          LET'S BUILD SOMETHING BEAUTIFUL TOGETHER
+          START A CONVERSATION ABOUT APPLIED AI
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-
-        {/* Left column: info + status */}
         <div className="space-y-6">
-
           <div className="p-6 crt-border" style={{ background: "var(--crt-paper)" }}>
             <div className="text-xs tracking-widest glow-dim mb-4">CONTACT INFO</div>
-            <div className="space-y-3 text-sm" style={{ color: "var(--crt-brown)" }}>
-              {INFO_ROWS.map(({ k, v }) => (
-                <div key={k} className="flex gap-4">
-                  <span
-                    className="w-28 shrink-0 text-xs tracking-widest"
+            <dl className="space-y-3 text-sm" style={{ color: "var(--crt-brown)" }}>
+              {INFO_ROWS.map((row) => (
+                <div key={row.label} className="flex flex-col sm:flex-row gap-1 sm:gap-4">
+                  <dt
+                    className="sm:w-28 shrink-0 text-xs tracking-widest"
                     style={{ color: "var(--crt-brown-dim)" }}
                   >
-                    {k}
-                  </span>
-                  <span>{v}</span>
+                    {row.label}
+                  </dt>
+                  <dd className="break-all">
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        target={row.href.startsWith("http") ? "_blank" : undefined}
+                        rel={row.href.startsWith("http") ? "noreferrer" : undefined}
+                      >
+                        {row.value}
+                      </a>
+                    ) : (
+                      row.value
+                    )}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
           <div className="p-6 crt-border" style={{ background: "var(--crt-paper)" }}>
             <div className="text-xs tracking-widest glow-dim mb-4">SYSTEM STATUS</div>
-            <div className="space-y-3">
-              {STATUS_BARS.map(({ name, val }) => (
-                <div key={name} className="text-xs">
-                  <div className="flex justify-between mb-1">
-                    <span style={{ color: "var(--crt-brown-dim)" }}>{name}</span>
-                    <span style={{ color: "var(--crt-brown)" }}>{val}%</span>
-                  </div>
-                  <div className="h-1 w-full" style={{ background: "var(--crt-border-col)" }}>
-                    <div
-                      className="h-full"
-                      style={{
-                        width: `${val}%`,
-                        background: "var(--crt-amber)",
-                        boxShadow: "0 0 6px var(--crt-amber)",
-                      }}
-                    />
-                  </div>
+            <dl className="space-y-3">
+              {STATUS_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 text-xs pb-2"
+                  style={{ borderBottom: "1px solid var(--crt-border-col)" }}
+                >
+                  <dt style={{ color: "var(--crt-brown-dim)" }}>{row.label}</dt>
+                  <dd className="sm:text-right" style={{ color: "var(--crt-brown)" }}>{row.value}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
-
         </div>
 
-        {/* Right column: form */}
-        <div className="p-6 crt-border" style={{ background: "var(--crt-paper)" }}>
-          {sent ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
-              <div
-                className="text-6xl glow"
-                style={{ fontFamily: "VT323, monospace" }}
+        <div
+          className="p-6 crt-border flex flex-col justify-center"
+          style={{ background: "var(--crt-paper)" }}
+        >
+          <div className="text-xs tracking-widest glow-dim mb-8">$ ./open_mail_client.sh</div>
+          <div
+            className="glow mb-4"
+            style={{ fontFamily: "VT323, monospace", fontSize: "clamp(2.5rem,7vw,4.5rem)" }}
+          >
+            LET&apos;S TALK
+          </div>
+          <p className="text-sm leading-relaxed mb-8" style={{ color: "var(--crt-brown)" }}>
+            Email is the direct contact channel for AI engineering opportunities, project collaboration, and research conversations. This site does not simulate form submissions.
+          </p>
+          <a
+            href={mailtoHref}
+            className="w-full py-3 text-center text-xs tracking-[0.3em] mb-4"
+            style={{
+              border: "1px solid var(--crt-brown)",
+              color: "var(--crt-brown-bright)",
+              background: "rgba(122,74,30,0.07)",
+            }}
+          >
+            [ EMAIL PHAT ]
+          </a>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {githubLink && (
+              <a
+                href={githubLink.href}
+                target="_blank"
+                rel="noreferrer"
+                className="py-3 text-center text-xs tracking-widest"
+                style={{ border: "1px solid var(--crt-border-col)" }}
               >
-                SENT
-              </div>
-              <div className="text-xs tracking-widest glow-dim">
-                TRANSMISSION COMPLETE
-              </div>
-              <div className="text-sm" style={{ color: "var(--crt-brown)" }}>
-                Message received. I'll be back in touch soon.
-              </div>
-              <button
-                onClick={handleReset}
-                className="text-xs tracking-widest mt-4 px-4 py-2 transition-all duration-100"
-                style={{ border: "1px solid var(--crt-border-col)", color: "var(--crt-brown-dim)" }}
+                GITHUB ▶
+              </a>
+            )}
+            {linkedinLink && (
+              <a
+                href={linkedinLink.href}
+                target="_blank"
+                rel="noreferrer"
+                className="py-3 text-center text-xs tracking-widest"
+                style={{ border: "1px solid var(--crt-border-col)" }}
               >
-                [ SEND ANOTHER ]
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="text-xs tracking-widest glow-dim mb-2">
-                $ ./compose_message.sh
-              </div>
-
-              <div>
-                <label className="block text-xs tracking-widest mb-2 glow-dim">
-                  YOUR_NAME
-                </label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  required
-                  className="w-full text-sm px-3 py-2 outline-none transition-all duration-100"
-                  style={{
-                    background: "var(--crt-bg)",
-                    border: "1px solid var(--crt-border-col)",
-                    color: "var(--crt-brown)",
-                    caretColor: "var(--crt-brown)",
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.borderColor = "var(--crt-brown)"
-                    e.currentTarget.style.boxShadow = "var(--crt-glow-sm)"
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = "var(--crt-border-col)"
-                    e.currentTarget.style.boxShadow = "none"
-                  }}
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs tracking-widest mb-2 glow-dim">
-                  YOUR_EMAIL
-                </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  required
-                  className="w-full text-sm px-3 py-2 outline-none transition-all duration-100"
-                  style={{
-                    background: "var(--crt-bg)",
-                    border: "1px solid var(--crt-border-col)",
-                    color: "var(--crt-brown)",
-                    caretColor: "var(--crt-brown)",
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.borderColor = "var(--crt-brown)"
-                    e.currentTarget.style.boxShadow = "var(--crt-glow-sm)"
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = "var(--crt-border-col)"
-                    e.currentTarget.style.boxShadow = "none"
-                  }}
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs tracking-widest mb-2 glow-dim">
-                  MESSAGE_BODY
-                </label>
-                <textarea
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about your project..."
-                  required
-                  rows={5}
-                  className="w-full text-sm px-3 py-2 outline-none resize-none transition-all duration-100"
-                  style={{
-                    background: "var(--crt-bg)",
-                    border: "1px solid var(--crt-border-col)",
-                    color: "var(--crt-brown)",
-                    caretColor: "var(--crt-brown)",
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.borderColor = "var(--crt-brown)"
-                    e.currentTarget.style.boxShadow = "var(--crt-glow-sm)"
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = "var(--crt-border-col)"
-                    e.currentTarget.style.boxShadow = "none"
-                  }}
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={sending}
-                className="w-full py-3 text-xs tracking-[0.3em] transition-all duration-100"
-                style={{
-                  border: "1px solid var(--crt-brown)",
-                  color: sending ? "var(--crt-brown-dim)" : "var(--crt-brown-bright)",
-                  background: "rgba(122,74,30,0.07)",
-                }}
-                onMouseEnter={(e) => {
-                  if (!sending) {
-                    e.currentTarget.style.background = "var(--crt-brown)"
-                    e.currentTarget.style.color = "var(--crt-bg)"
-                    e.currentTarget.style.boxShadow = "var(--crt-glow)"
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(122,74,30,0.07)"
-                  e.currentTarget.style.color = "var(--crt-brown-bright)"
-                  e.currentTarget.style.boxShadow = "none"
-                }}
-              >
-                {sending ? "[ TRANSMITTING... ]" : "[ SEND MESSAGE ]"}
-              </button>
-            </form>
-          )}
+                LINKEDIN ▶
+              </a>
+            )}
+          </div>
         </div>
-
       </div>
     </section>
   )

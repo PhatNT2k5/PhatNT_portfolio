@@ -1,33 +1,40 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { DigitRecognizer } from "@/components/digit-recognizer"
+import { hero, heroMetrics, profile, projects } from "@/data/portfolio"
+
+const selectedProjectNames = projects
+  .map((project) => project.title.toUpperCase())
+  .join("  ")
 
 const TICKER_ITEMS = [
-  "▶ AVAILABLE FOR NEW PROJECTS — 2026",
-  "◆ PRODUCT DESIGN  UX  UI  PROTOTYPING  INTERACTION",
-  "▶ WORKING WITH EARLY-STAGE STARTUPS & AMBITIOUS FOUNDERS",
-  "◆ CURRENTLY: HELPING FOUNDERS BUILD WORLD-CLASS PRODUCTS",
-  "▶ MOVE FAST. ITERATE. PIXEL-PERFECT.",
-  "◆ RECENT: AGORA  SKYAGENT  BRILLIANCE",
-  "▶ SEND YOUR PROJECT IDEA — YADWINDER.COM",
-  "◆ SIGNAL STRENGTH: 100%",
+  "▶ APPLIED AI ENGINEER — VIETNAM",
+  "◆ COMPUTER VISION  OCR  LLM AUTOMATION  MLOPS",
+  `▶ FPT UNIVERSITY — GPA ${profile.gpa}`,
+  "◆ SPRINGER LNEE CO-AUTHOR — 2026",
+  "▶ 4 N8N WORKFLOWS — E-COMMERCE AUTOMATION",
+  `◆ SELECTED: ${selectedProjectNames}`,
+  "▶ BUILDING PRACTICAL AI PRODUCTS PEOPLE CAN USE",
+  "◆ GITHUB: PHATNT2K5",
 ]
 
 export function CRTTicker() {
-  const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS]
+  const doubledItems = [...TICKER_ITEMS, ...TICKER_ITEMS]
 
   return (
     <div
-      className="overflow-hidden border-y text-xs py-2 tracking-widest"
+      className="ticker-marquee overflow-hidden border-y text-xs tracking-widest"
       style={{
         borderColor: "var(--crt-border-col)",
         background: "var(--crt-paper)",
         color: "var(--crt-brown-dim)",
       }}
+      aria-label="Portfolio highlights. The ticker pauses while hovered."
     >
-      <div className="marquee-track">
-        {doubled.map((item, i) => (
-          <span key={i} className="px-8 shrink-0">
+      <div className="marquee-track min-h-10 items-center" aria-hidden="true">
+        {doubledItems.map((item, index) => (
+          <span key={`${item}-${index}`} className="block shrink-0 whitespace-nowrap px-8 py-2 leading-5">
             {item}
           </span>
         ))}
@@ -40,157 +47,139 @@ export function CRTHero() {
   const [dots, setDots] = useState("")
 
   useEffect(() => {
-    const id = setInterval(() => {
-      setDots((d) => (d.length >= 3 ? "" : d + "."))
+    const intervalId = window.setInterval(() => {
+      setDots((currentDots) => (currentDots.length >= 3 ? "" : `${currentDots}.`))
     }, 500)
-    return () => clearInterval(id)
+    return () => window.clearInterval(intervalId)
   }, [])
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-12"
-      style={{ background: "var(--crt-bg)" }}
+      className="relative overflow-hidden px-6 pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-14"
+      style={{ background: "var(--crt-bg)", minHeight: "calc(100svh - 7rem)" }}
     >
-      {/* Big title */}
-      <div className="text-center relative z-10 w-full max-w-4xl mx-auto">
-        {/* System prompt line */}
-        <div className="text-xs tracking-[0.3em] mb-6 glow-dim">
-          C:\PORTFOLIO\&gt; LOADING_YADWINDER_SINGH{dots}
-        </div>
-
-        {/* Main name */}
-        <h1
-          className="glow flicker leading-none mb-4"
-          style={{
-            fontFamily: "VT323, monospace",
-            fontSize: "clamp(3.5rem, 12vw, 10rem)",
-            letterSpacing: "0.04em",
-            color: "var(--crt-brown-bright)",
-          }}
-        >
-          YADWINDER
-        </h1>
-        <h1
-          className="glow flicker leading-none mb-4"
-          style={{
-            fontFamily: "VT323, monospace",
-            fontSize: "clamp(3.5rem, 12vw, 10rem)",
-            letterSpacing: "0.04em",
-            color: "var(--crt-brown-bright)",
-          }}
-        >
-          SINGH
-        </h1>
-
-        {/* Subtitle */}
-        <div
-          className="glow-sm mb-2"
-          style={{
-            fontFamily: "VT323, monospace",
-            fontSize: "clamp(1.2rem, 4vw, 2rem)",
-            color: "var(--crt-brown)",
-            letterSpacing: "0.2em",
-          }}
-        >
-          FREELANCE PRODUCT DESIGNER
-        </div>
-
-        <div className="text-xs tracking-widest glow-dim mb-12">
-          ◆ HELPING STARTUPS BUILD WORLD-CLASS PRODUCTS — AVAILABLE NOW ◆
-        </div>
-
-        {/* Terminal box */}
-        <div
-          className="crt-border text-left p-6 max-w-xl mx-auto text-sm leading-relaxed mb-10"
-          style={{ background: "var(--crt-paper)" }}
-        >
-          <div className="space-y-2">
-            <div>
-              <span style={{ color: "var(--crt-brown-dim)" }}>$</span>{" "}
-              <span className="glow-sm">whoami</span>
+      <div className="relative z-10 mx-auto w-full max-w-7xl sm:pr-24 2xl:pr-0">
+        <div className="hero-workstation-grid">
+          <div className="hero-identity min-w-0">
+            <div className="mb-5 text-xs tracking-[0.28em] glow-dim">
+              C:\PORTFOLIO\&gt; LOADING_NGUYEN_THANH_PHAT{dots}
             </div>
-            <div style={{ color: "var(--crt-brown)" }}>
-              I work with early-stage startups and ambitious founders to bring clarity and craft into their ideas — building products their users are going to love.
-            </div>
-            <div className="mt-3">
-              <span style={{ color: "var(--crt-brown-dim)" }}>$</span>{" "}
-              <span className="glow-sm">cat ./approach.txt</span>
-            </div>
-            <div style={{ color: "var(--crt-brown-dim)" }} className="pl-4 space-y-0.5">
-              <div>MOVE_FAST/</div>
-              <div>ITERATE_TIL_CLARITY/</div>
-              <div>PIXEL_PERFECT/</div>
-            </div>
-            <div className="mt-2">
-              <span style={{ color: "var(--crt-brown-dim)" }}>$</span>{" "}
-              <span className="glow-sm">./send_project_idea.sh</span>
+
+            <h1 className="mb-5" aria-label="Phat Nguyen">
               <span
+                className="block leading-[0.78] glow flicker"
                 style={{
-                  display: "inline-block",
-                  animation: "blink 1s step-start infinite",
+                  fontFamily: "VT323, monospace",
+                  fontSize: "clamp(4.25rem, 9vw, 8.5rem)",
+                  letterSpacing: "0.035em",
                   color: "var(--crt-brown-bright)",
                 }}
               >
-                █
+                PHAT
               </span>
+              <span
+                className="block leading-[0.78] glow flicker"
+                style={{
+                  fontFamily: "VT323, monospace",
+                  fontSize: "clamp(4.25rem, 9vw, 8.5rem)",
+                  letterSpacing: "0.035em",
+                  color: "var(--crt-brown-bright)",
+                }}
+              >
+                NGUYEN
+              </span>
+            </h1>
+
+            <div
+              className="mb-3 glow-sm"
+              style={{
+                fontFamily: "VT323, monospace",
+                fontSize: "clamp(1.25rem, 3vw, 2rem)",
+                color: "var(--crt-brown)",
+                letterSpacing: "0.18em",
+              }}
+            >
+              {profile.primaryRole.toUpperCase()}
+            </div>
+
+            <p className="mb-6 max-w-xl text-xs leading-relaxed tracking-[0.12em] glow-dim sm:text-sm">
+              ◆ {hero.headline.toUpperCase()}
+            </p>
+          </div>
+
+          <div className="hero-digit-demo min-w-0">
+            <DigitRecognizer />
+          </div>
+
+          <div className="hero-intro min-w-0">
+            <div
+              className="crt-border mb-7 max-w-xl p-5 text-left text-sm leading-relaxed"
+              style={{ background: "var(--crt-paper)" }}
+            >
+              <div className="mb-2">
+                <span style={{ color: "var(--crt-brown-dim)" }}>$</span>{" "}
+                <span className="glow-sm">whoami</span>
+              </div>
+              <p className="mb-3" style={{ color: "var(--crt-brown)" }}>
+                {hero.description}
+              </p>
+              <div className="text-xs" style={{ color: "var(--crt-brown-dim)" }}>
+                $ echo &quot;{profile.tagline}&quot;
+                <span className="ml-1 cursor" aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={hero.primaryCta.href}
+                className="hero-cta-primary px-5 py-3 text-xs tracking-[0.18em] transition-all duration-100"
+                style={{
+                  border: "1px solid var(--crt-brown)",
+                  color: "var(--crt-brown-bright)",
+                  background: "color-mix(in srgb, var(--crt-brown) 7%, transparent)",
+                }}
+              >
+                [ {hero.primaryCta.label.toUpperCase()} ]
+              </a>
+              <a
+                href={hero.secondaryCta.href}
+                className="hero-cta-secondary px-5 py-3 text-xs tracking-[0.18em] transition-all duration-100"
+                style={{
+                  border: "1px solid var(--crt-border-col)",
+                  color: "var(--crt-brown-dim)",
+                  background: "transparent",
+                }}
+              >
+                [ {hero.secondaryCta.label.toUpperCase()} ]
+              </a>
             </div>
           </div>
+
         </div>
 
-        {/* CTA buttons */}
-        <div className="flex flex-wrap gap-4 justify-center">
-          <a
-            href="#work"
-            className="text-xs tracking-[0.2em] px-6 py-3 transition-all duration-100"
-            style={{
-              border: "1px solid var(--crt-brown)",
-              color: "var(--crt-brown-bright)",
-              background: "rgba(122,74,30,0.07)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "var(--crt-brown)"
-              e.currentTarget.style.color = "var(--crt-bg)"
-              e.currentTarget.style.boxShadow = "var(--crt-glow)"
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "rgba(122,74,30,0.07)"
-              e.currentTarget.style.color = "var(--crt-brown-bright)"
-              e.currentTarget.style.boxShadow = "none"
-            }}
-          >
-            [ VIEW WORK ]
-          </a>
-          <a
-            href="#contact"
-            className="text-xs tracking-[0.2em] px-6 py-3 transition-all duration-100"
-            style={{
-              border: "1px solid var(--crt-border-col)",
-              color: "var(--crt-brown-dim)",
-              background: "transparent",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "var(--crt-brown)"
-              e.currentTarget.style.color = "var(--crt-brown)"
-              e.currentTarget.style.boxShadow = "var(--crt-glow-sm)"
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "var(--crt-border-col)"
-              e.currentTarget.style.color = "var(--crt-brown-dim)"
-              e.currentTarget.style.boxShadow = "none"
-            }}
-          >
-            [ SEND PROJECT IDEA ]
-          </a>
-        </div>
-      </div>
-
-      {/* Bottom scroll indicator */}
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xs tracking-widest glow-dim"
-        style={{ animation: "blink 2s step-start infinite" }}
-      >
-        ▼ SCROLL DOWN ▼
+        <dl
+          className="hero-metrics mt-10 grid grid-cols-2 gap-px lg:mt-12 lg:grid-cols-4"
+          style={{ background: "var(--crt-border-col)", border: "1px solid var(--crt-border-col)" }}
+        >
+          {heroMetrics.map((metric) => (
+            <div key={metric.label} className="min-w-0 p-4" style={{ background: "var(--crt-paper)" }}>
+              <dt className="mb-1 text-[0.62rem] tracking-[0.13em]" style={{ color: "var(--crt-brown-dim)" }}>
+                {metric.label.toUpperCase()}
+              </dt>
+              <dd
+                className="break-words glow-sm"
+                style={{
+                  fontFamily: "VT323, monospace",
+                  fontSize: "clamp(1.25rem, 2.2vw, 1.75rem)",
+                  color: "var(--crt-brown-bright)",
+                }}
+              >
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

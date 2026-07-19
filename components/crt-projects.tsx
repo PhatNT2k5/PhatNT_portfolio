@@ -1,48 +1,12 @@
 "use client"
 
-import Image from "next/image"
-import { useState } from "react"
-
-const WORKS = [
-  {
-    id: "WRK_001",
-    title: "AGORA",
-    category: "WEBAPP — 2025",
-    year: "2025",
-    desc: "A minimalist shopping experience designed for easy discovery and quick checkout. Clean flows, intuitive browsing, frictionless purchase.",
-    tags: ["PRODUCT DESIGN", "E-COMMERCE", "FIGMA"],
-    img: "/works/agora.jpg",
-    type: "webapp",
-  },
-  {
-    id: "WRK_002",
-    title: "SKYAGENT",
-    category: "LANDING — 2025",
-    year: "2025",
-    desc: "Sleek, futuristic interface with dark theme aesthetics, playful gradients, and smooth micro-interactions — balancing minimalism with personality to showcase an AI agent playground.",
-    tags: ["LANDING PAGE", "UI DESIGN", "MOTION"],
-    img: "/works/skyagent.jpg",
-    type: "landing",
-  },
-  {
-    id: "WRK_003",
-    title: "BRILLIANCE",
-    category: "DASHBOARD — 2025",
-    year: "2025",
-    desc: "Complex billing, scheduling, and customer data translated into a clear, accessible, and efficient UI — simplifying core operational workflows for a growing business.",
-    tags: ["DASHBOARD", "DATA VISUALISATION", "FIGMA"],
-    img: "/works/brilliance.jpg",
-    type: "dashboard",
-  },
-]
+import { projects } from "@/data/portfolio"
+import type { PortfolioProject } from "@/types/portfolio"
 
 export function CRTProjects() {
   return (
-    <section id="work" className="px-6 py-24 max-w-6xl mx-auto">
-      <div className="mb-16">
-        <div className="text-xs tracking-[0.3em] glow-dim mb-3">
-          -- SECTION 03 -----------------------------------------------
-        </div>
+    <section id="projects" className="px-6 py-8 md:py-10 max-w-6xl mx-auto">
+      <div className="mb-10 md:mb-12">
         <h2
           className="glow"
           style={{ fontFamily: "VT323, monospace", fontSize: "clamp(2.5rem,6vw,4.5rem)" }}
@@ -50,132 +14,210 @@ export function CRTProjects() {
           SELECTED_WORK
         </h2>
         <div className="text-xs glow-dim tracking-widest mt-1">
-          {WORKS.length} PROJECTS — SORTED BY DATE DESC
+          {projects.length} PROJECTS — CURRENT PORTFOLIO SELECTION
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ border: "1px solid var(--crt-border-col)" }}>
-        {WORKS.map((w) => (
-          <WorkCard key={w.id} work={w} />
-        ))}
-        {/* See all projects card */}
+      <ProjectGroup label="SELECTED PROJECTS" projects={projects} />
+
+      <a
+        href="https://github.com/PhatNT2k5"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="crt-hover-panel mt-px flex flex-col items-center justify-center p-10 group transition-all duration-150"
+        style={{
+          background: "var(--crt-paper)",
+          border: "1px solid var(--crt-border-col)",
+          minHeight: "180px",
+        }}
+      >
         <div
-          className="flex flex-col items-center justify-center p-10 cursor-pointer group transition-all duration-150"
-          style={{
-            background: "var(--crt-paper)",
-            border: "1px solid var(--crt-border-col)",
-            minHeight: "200px",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = "rgba(122,74,30,0.06)"
-            e.currentTarget.style.borderColor = "var(--crt-brown)"
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "var(--crt-paper)"
-            e.currentTarget.style.borderColor = "var(--crt-border-col)"
-          }}
+          className="text-2xl glow-sm group-hover:glow mb-3 tracking-widest"
+          style={{ fontFamily: "VT323, monospace", color: "var(--crt-brown-bright)" }}
         >
-          <div
-            className="text-2xl glow-sm group-hover:glow mb-3 tracking-widest"
-            style={{ fontFamily: "VT323, monospace", color: "var(--crt-brown-bright)" }}
-          >
-            SEE ALL PROJECTS
-          </div>
-          <div className="text-xs tracking-widest" style={{ color: "var(--crt-brown-dim)" }}>
-            yadwinder.com/work
-          </div>
-          <div
-            className="text-2xl mt-4 transition-transform duration-200 group-hover:translate-x-2"
-            style={{ color: "var(--crt-brown-dim)" }}
-          >
-            ▶
-          </div>
+          VIEW GITHUB PROFILE
         </div>
-      </div>
+        <div className="text-xs tracking-widest" style={{ color: "var(--crt-brown-dim)" }}>
+          github.com/PhatNT2k5
+        </div>
+        <div
+          className="text-2xl mt-4 transition-transform duration-200 group-hover:translate-x-2"
+          aria-hidden="true"
+        >
+          ▶
+        </div>
+      </a>
     </section>
   )
 }
 
-function WorkCard({ work }: { work: (typeof WORKS)[0] }) {
-  const [hovered, setHovered] = useState(false)
+interface ProjectGroupProps {
+  readonly label: string
+  readonly projects: readonly PortfolioProject[]
+}
 
+function ProjectGroup({ label, projects: projectItems }: ProjectGroupProps) {
   return (
-    <div
-      className="group cursor-pointer relative overflow-hidden"
-      style={{
-        background: "var(--crt-paper)",
-        borderColor: "var(--crt-border-col)",
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* Image */}
-      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4/3" }}>
-        <Image
-          src={work.img}
-          alt={work.title}
-          fill
-          className="object-cover transition-transform duration-500"
-          style={{
-            transform: hovered ? "scale(1.04)" : "scale(1)",
-            filter: "sepia(0.3) contrast(1.05)",
-          }}
-        />
-        {/* Scanline overlay on image */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: "repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(100,40,0,0.07) 3px,rgba(100,40,0,0.07) 4px)",
-          }}
-        />
-        {/* Hover description overlay */}
-        <div
-          className="absolute inset-0 flex flex-col justify-end p-5 transition-opacity duration-200"
-          style={{
-            background: "rgba(245,237,224,0.92)",
-            opacity: hovered ? 1 : 0,
-          }}
-        >
-          <div className="text-xs tracking-widest mb-2" style={{ color: "var(--crt-brown-dim)" }}>
-            {work.id}
-          </div>
-          <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--crt-brown)" }}>
-            {work.desc}
-          </p>
-          <div className="flex gap-2 flex-wrap">
-            {work.tags.map((tag) => (
-              <span
-                key={tag}
-                className="text-xs px-2 py-0.5"
-                style={{ border: "1px solid var(--crt-border-col)", color: "var(--crt-brown-dim)" }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
+    <div>
+      <div className="text-xs tracking-widest glow-dim mb-4">
+        $ ls ./{label.toLowerCase().replaceAll(" ", "_")}
       </div>
-
-      {/* Card footer */}
       <div
-        className="flex items-center justify-between px-5 py-4"
-        style={{ borderTop: "1px solid var(--crt-border-col)" }}
+        className="grid grid-cols-1 md:grid-cols-2 gap-px"
+        style={{ border: "1px solid var(--crt-border-col)" }}
       >
-        <div>
-          <div
-            className="tracking-wider glow-sm"
-            style={{ fontFamily: "VT323, monospace", fontSize: "1.3rem", color: "var(--crt-brown-bright)" }}
-          >
-            {work.title}
-          </div>
-          <div className="text-xs mt-0.5" style={{ color: "var(--crt-brown-dim)" }}>
-            {work.category}
-          </div>
-        </div>
-        <div className="text-xs" style={{ color: "var(--crt-brown-dim)" }}>
-          {work.year}
-        </div>
+        {projectItems.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </div>
+  )
+}
+
+function ProjectCard({ project }: { readonly project: PortfolioProject }) {
+  const metrics = project.metrics?.map((metric) => `${metric.label}: ${metric.value}`).join(" · ")
+  const cardContent = (
+    <ProjectCardContent
+      project={project}
+      metrics={metrics}
+      hasRepository={Boolean(project.repository)}
+    />
+  )
+
+  if (project.repository) {
+    return (
+      <a
+        href={project.repository}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-card group relative overflow-hidden block"
+        style={{ background: "var(--crt-paper)", border: "1px solid var(--crt-border-col)" }}
+        aria-label={`Open ${project.title} repository`}
+      >
+        {cardContent}
+      </a>
+    )
+  }
+
+  return (
+    <article
+      tabIndex={0}
+      className="project-card group relative overflow-hidden block"
+      style={{ background: "var(--crt-paper)", border: "1px solid var(--crt-border-col)" }}
+      aria-label={`${project.title} project details`}
+    >
+      {cardContent}
+    </article>
+  )
+}
+
+interface ProjectCardContentProps {
+  readonly project: PortfolioProject
+  readonly metrics?: string
+  readonly hasRepository: boolean
+}
+
+function ProjectCardContent({ project, metrics, hasRepository }: ProjectCardContentProps) {
+  return (
+    <>
+      <div
+        className="relative w-full overflow-hidden flex items-center justify-center p-6"
+        style={{
+          aspectRatio: "4/3",
+          background:
+            "repeating-linear-gradient(0deg, var(--crt-paper), var(--crt-paper) 3px, rgba(100,40,0,0.07) 3px, rgba(100,40,0,0.07) 4px)",
+        }}
+      >
+        <div
+          className="project-preview-content text-center transition-transform duration-500"
+          aria-hidden="true"
+        >
+          <div className="text-xs tracking-[0.25em] glow-dim mb-3">PROJECT_PREVIEW</div>
+          <div
+            className="glow-sm text-4xl sm:text-5xl leading-none"
+            style={{ fontFamily: "VT323, monospace", color: "var(--crt-brown-bright)" }}
+          >
+            {project.title.toUpperCase()}
+          </div>
+          <div className="text-xs mt-4 tracking-widest" style={{ color: "var(--crt-brown-dim)" }}>
+            {hasRepository ? "PUBLIC REPOSITORY AVAILABLE" : "CV PROJECT · LINK NOT PROVIDED"}
+          </div>
+        </div>
+
+        <div
+          className="project-description-overlay absolute inset-0 hidden md:flex flex-col justify-end p-5 transition-opacity duration-200 overflow-y-auto"
+          style={{ background: "rgba(245,237,224,0.95)" }}
+        >
+          <ProjectDetails project={project} metrics={metrics} />
+        </div>
+      </div>
+
+      <div className="md:hidden p-5" style={{ borderTop: "1px solid var(--crt-border-col)" }}>
+        <ProjectDetails project={project} metrics={metrics} />
+      </div>
+
+      <div
+        className="flex items-center justify-between gap-4 px-5 py-4"
+        style={{ borderTop: "1px solid var(--crt-border-col)" }}
+      >
+        <div className="min-w-0">
+          <h3
+            className="tracking-wider glow-sm truncate"
+            style={{
+              fontFamily: "VT323, monospace",
+              fontSize: "1.3rem",
+              color: "var(--crt-brown-bright)",
+            }}
+          >
+            {project.title}
+          </h3>
+          <div className="text-xs mt-0.5" style={{ color: "var(--crt-brown-dim)" }}>
+            {project.category}
+          </div>
+        </div>
+        <div className="text-xs text-right shrink-0" style={{ color: "var(--crt-brown-dim)" }}>
+          {project.status}
+        </div>
+      </div>
+    </>
+  )
+}
+
+interface ProjectDetailsProps {
+  readonly project: PortfolioProject
+  readonly metrics?: string
+}
+
+function ProjectDetails({ project, metrics }: ProjectDetailsProps) {
+  return (
+    <>
+      <div className="text-xs tracking-widest mb-2" style={{ color: "var(--crt-brown-dim)" }}>
+        {project.id} · {project.status.toUpperCase()}
+        {project.period ? ` · ${project.period.toUpperCase()}` : ""}
+      </div>
+      <p className="text-xs leading-relaxed mb-2" style={{ color: "var(--crt-brown)" }}>
+        <span className="glow-sm">PURPOSE:</span> {project.purpose}
+      </p>
+      <p className="text-xs leading-relaxed mb-2" style={{ color: "var(--crt-brown)" }}>
+        <span className="glow-sm">SOLUTION:</span> {project.solution}
+      </p>
+      <p className="text-xs leading-relaxed mb-2" style={{ color: "var(--crt-brown)" }}>
+        <span className="glow-sm">ROLE:</span> {project.role}
+      </p>
+      <p className="text-xs leading-relaxed mb-3" style={{ color: "var(--crt-brown)" }}>
+        <span className="glow-sm">RESULT:</span> {metrics || project.result}
+      </p>
+      <div className="flex gap-2 flex-wrap">
+        {project.technologies.slice(0, 7).map((technology) => (
+          <span
+            key={technology}
+            className="text-xs px-2 py-0.5"
+            style={{ border: "1px solid var(--crt-border-col)", color: "var(--crt-brown-dim)" }}
+          >
+            {technology}
+          </span>
+        ))}
+      </div>
+    </>
   )
 }

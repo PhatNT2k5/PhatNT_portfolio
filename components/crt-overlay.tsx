@@ -18,20 +18,21 @@ export function CRTOverlay() {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    let animId: number
+    let animId: number | null = null
     let frame = 0
+    let imageData: ImageData | null = null
 
     const drawNoise = () => {
       frame++
-      if (frame % 3 !== 0) {
-        animId = requestAnimationFrame(drawNoise)
-        return
+      if (frame % 3 !== 0) return
+
+      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
+        canvas.width = window.innerWidth
+        canvas.height = window.innerHeight
+        imageData = ctx.createImageData(canvas.width, canvas.height)
       }
 
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
-
-      const imageData = ctx.createImageData(canvas.width, canvas.height)
+      imageData ??= ctx.createImageData(canvas.width, canvas.height)
       const data = imageData.data
 
       for (let i = 0; i < data.length; i += 4) {
@@ -43,11 +44,32 @@ export function CRTOverlay() {
       }
 
       ctx.putImageData(imageData, 0, 0)
-      animId = requestAnimationFrame(drawNoise)
     }
 
-    drawNoise()
-    return () => cancelAnimationFrame(animId)
+    const animate = () => {
+      drawNoise()
+      animId = requestAnimationFrame(animate)
+    }
+
+    const handleVisibility = () => {
+      if (document.hidden && animId !== null) {
+        cancelAnimationFrame(animId)
+        animId = null
+        return
+      }
+
+      if (!document.hidden && animId === null) {
+        animate()
+      }
+    }
+
+    animate()
+    document.addEventListener("visibilitychange", handleVisibility)
+
+    return () => {
+      if (animId !== null) cancelAnimationFrame(animId)
+      document.removeEventListener("visibilitychange", handleVisibility)
+    }
   }, [theme])
 
   if (theme !== "crt") return null
@@ -68,4 +90,3 @@ export function CRTOverlay() {
     </>
   )
 }
-

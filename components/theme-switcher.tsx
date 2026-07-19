@@ -6,7 +6,7 @@ import { useTheme, type Theme } from "@/lib/theme-context"
 function StaticCanvas() {
   return (
     <div
-      className="fixed inset-0 pointer-events-none"
+      className="theme-static fixed inset-0 pointer-events-none"
       style={{
         zIndex: 99999,
         background: `repeating-linear-gradient(
@@ -66,13 +66,13 @@ export function ThemeSwitcher() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-[9990] flex flex-col gap-2"
+      className="absolute top-28 right-3 z-[9990] flex flex-row gap-1 sm:fixed sm:top-auto sm:bottom-6 sm:right-6 sm:flex-col sm:gap-2"
       role="group"
       aria-label="Switch theme"
     >
       {/* Label */}
       <div
-        className="text-center text-xs tracking-widest mb-1 px-1"
+        className="mb-1 hidden px-1 text-center text-xs tracking-widest sm:block"
         style={{
           color:
             theme === "xp"  ? "#0A246A" :
@@ -99,6 +99,7 @@ export function ThemeSwitcher() {
               key={t.id}
               onClick={() => !transitioning && setTheme(t.id)}
               title={t.desc}
+              aria-pressed={isActive}
               style={{
                 fontFamily: "Tahoma, Arial, sans-serif",
                 fontSize: "11px",
@@ -129,6 +130,7 @@ export function ThemeSwitcher() {
               key={t.id}
               onClick={() => !transitioning && setTheme(t.id)}
               title={t.desc}
+              aria-pressed={isActive}
               style={{
                 fontFamily: "Geneva, Charcoal, Arial, sans-serif",
                 fontSize: "11px",
@@ -158,6 +160,7 @@ export function ThemeSwitcher() {
             key={t.id}
             onClick={() => !transitioning && setTheme(t.id)}
             title={t.desc}
+            aria-pressed={isActive}
             className="text-xs tracking-widest transition-all duration-100"
             style={{
               fontFamily: "var(--font-mono)",

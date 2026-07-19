@@ -1,60 +1,16 @@
 "use client"
 
-const SKILLS = [
-  {
-    id: "01",
-    title: "PRODUCT DESIGN",
-    desc: "End-to-end product design for startups — from early-stage discovery and wireframes to high-fidelity UI and handoff-ready specs.",
-    stat: "TOOL: FIGMA + FRAMER",
-    icon: "◉",
-  },
-  {
-    id: "02",
-    title: "UX RESEARCH",
-    desc: "User interviews, usability tests, and synthesis sessions that turn fuzzy problems into clear design decisions.",
-    stat: "TOOL: FIGMA + NOTION",
-    icon: "▓",
-  },
-  {
-    id: "03",
-    title: "UI DESIGN",
-    desc: "Pixel-perfect interfaces with consistent design systems — responsive, accessible, and built to hand off cleanly.",
-    stat: "TOOL: FIGMA + AUTO LAYOUT",
-    icon: "◈",
-  },
-  {
-    id: "04",
-    title: "PROTOTYPING",
-    desc: "Interactive prototypes for testing and presenting — from quick Figma flows to fully-animated Framer sites.",
-    stat: "TOOL: FIGMA + FRAMER",
-    icon: "▶",
-  },
-  {
-    id: "05",
-    title: "DESIGN SYSTEMS",
-    desc: "Scalable component libraries and token-based systems that keep teams moving fast without breaking visual consistency.",
-    stat: "TOOL: FIGMA + STORYBOOK",
-    icon: "◆",
-  },
-  {
-    id: "06",
-    title: "WEB DESIGN",
-    desc: "Marketing sites and landing pages for startups — designed and sometimes built, always focused on clarity and conversion.",
-    stat: "TOOL: FRAMER + WEBFLOW",
-    icon: "◐",
-  },
-]
+import { skillGroups } from "@/data/portfolio"
+import type { SkillGroup } from "@/types/portfolio"
+
+const SKILL_ICONS = ["◉", "▓", "◈", "▶", "◆", "◐"] as const
+const technicalGroups = skillGroups.slice(0, 6)
+const collaborationGroup = skillGroups[6]
 
 export function CRTServices() {
   return (
-    <section
-      id="skills"
-      className="px-6 py-24 max-w-6xl mx-auto"
-    >
-      <div className="mb-16">
-        <div className="text-xs tracking-[0.3em] glow-dim mb-3">
-          -- SECTION 02 -----------------------------------------------
-        </div>
+    <section id="skills" className="px-6 py-8 md:py-10 max-w-6xl mx-auto">
+      <div className="mb-10 md:mb-12">
         <h2
           className="glow"
           style={{ fontFamily: "VT323, monospace", fontSize: "clamp(2.5rem,6vw,4.5rem)" }}
@@ -62,7 +18,7 @@ export function CRTServices() {
           SKILLS.EXE
         </h2>
         <div className="text-xs glow-dim tracking-widest mt-1">
-          DISCIPLINES AND TOOLS
+          CAPABILITIES AND VERIFIED TOOLING — NO PERCENTAGE BARS
         </div>
       </div>
 
@@ -70,65 +26,89 @@ export function CRTServices() {
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px"
         style={{ border: "1px solid var(--crt-border-col)" }}
       >
-        {SKILLS.map((s) => (
-          <SkillCard key={s.id} skill={s} />
+        {technicalGroups.map((skillGroup, index) => (
+          <SkillCard
+            key={skillGroup.id}
+            skillGroup={skillGroup}
+            icon={SKILL_ICONS[index]}
+            index={index + 1}
+          />
         ))}
       </div>
+
+      {collaborationGroup && (
+        <div
+          className="mt-6 p-6 crt-border flex flex-col lg:flex-row lg:items-center gap-5"
+          style={{ background: "var(--crt-paper)" }}
+        >
+          <div className="lg:w-64 shrink-0">
+            <div className="text-xs glow-dim tracking-widest mb-1">[07] WORKING MODE</div>
+            <h3
+              className="glow-sm tracking-wider"
+              style={{ fontFamily: "VT323, monospace", fontSize: "1.4rem" }}
+            >
+              {collaborationGroup.title.toUpperCase()}
+            </h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {collaborationGroup.skills.map((skill) => (
+              <span
+                key={skill}
+                className="text-xs px-2 py-1"
+                style={{ border: "1px solid var(--crt-border-col)", color: "var(--crt-brown)" }}
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   )
 }
 
-function SkillCard({ skill }: { skill: (typeof SKILLS)[0] }) {
+interface SkillCardProps {
+  readonly skillGroup: SkillGroup
+  readonly icon: string
+  readonly index: number
+}
+
+function SkillCard({ skillGroup, icon, index }: SkillCardProps) {
   return (
-    <div
-      className="p-6 group cursor-pointer transition-all duration-150"
+    <article
+      className="crt-hover-panel p-6 group transition-all duration-150"
       style={{
         background: "var(--crt-paper)",
-        border: "1px solid transparent",
-        borderColor: "var(--crt-border-col)",
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget
-        el.style.background = "rgba(122,74,30,0.06)"
-        el.style.borderColor = "var(--crt-brown)"
-        el.style.boxShadow = "inset 0 0 20px rgba(122,74,30,0.06)"
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget
-        el.style.background = "var(--crt-paper)"
-        el.style.borderColor = "var(--crt-border-col)"
-        el.style.boxShadow = "none"
+        border: "1px solid var(--crt-border-col)",
       }}
     >
       <div className="flex items-start justify-between mb-4">
         <div
           className="text-3xl glow-sm group-hover:glow"
           style={{ color: "var(--crt-brown-bright)", fontFamily: "VT323, monospace" }}
+          aria-hidden="true"
         >
-          {skill.icon}
+          {icon}
         </div>
         <span className="text-xs" style={{ color: "var(--crt-brown-dim)" }}>
-          [{skill.id}]
+          [{String(index).padStart(2, "0")}]
         </span>
       </div>
-      <div
+      <h3
         className="text-lg mb-3 glow-sm group-hover:glow tracking-wider"
         style={{ fontFamily: "VT323, monospace", color: "var(--crt-brown-bright)" }}
       >
-        {skill.title}
-      </div>
+        {skillGroup.title.toUpperCase()}
+      </h3>
       <p className="text-xs leading-relaxed mb-4" style={{ color: "var(--crt-brown)" }}>
-        {skill.desc}
+        {skillGroup.skills.join(" · ")}
       </p>
       <div
         className="text-xs tracking-widest pt-3"
-        style={{
-          color: "var(--crt-brown-dim)",
-          borderTop: "1px solid var(--crt-border-col)",
-        }}
+        style={{ color: "var(--crt-brown-dim)", borderTop: "1px solid var(--crt-border-col)" }}
       >
-        {skill.stat}
+        STACK: {skillGroup.skills.slice(0, 3).join(" + ").toUpperCase()}
       </div>
-    </div>
+    </article>
   )
 }

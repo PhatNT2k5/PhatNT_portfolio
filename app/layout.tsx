@@ -1,9 +1,55 @@
-import type { Metadata } from 'next'
-import './globals.css'
+import type { Metadata } from "next"
+import "./globals.css"
+
+const siteDescription =
+  "Portfolio of Nguyễn Thành Phát, an Applied AI Engineer focused on computer vision, OCR, LLM automation, MLOps, and full-stack AI product development."
+
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "")
 
 export const metadata: Metadata = {
-  title: 'Yadwinder Singh — Product Designer',
-  description: 'Freelance Product Designer helping early-stage startups build world-class products through clarity, craft, and pixel-perfect design.',
+  metadataBase: new URL(configuredSiteUrl ?? "http://localhost:3000"),
+  title: {
+    default: "Nguyễn Thành Phát | Applied AI Engineer",
+    template: "%s | Nguyễn Thành Phát",
+  },
+  description: siteDescription,
+  applicationName: "Phat Nguyen Portfolio",
+  authors: [{ name: "Nguyễn Thành Phát" }],
+  creator: "Nguyễn Thành Phát",
+  keywords: [
+    "Applied AI Engineer",
+    "Computer Vision",
+    "OCR",
+    "LLM Automation",
+    "MLOps",
+    "Nguyễn Thành Phát",
+  ],
+  alternates: configuredSiteUrl ? { canonical: "/" } : undefined,
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/apple-icon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: configuredSiteUrl || undefined,
+    title: "Nguyễn Thành Phát | Applied AI Engineer",
+    description: siteDescription,
+    siteName: "Phat Nguyen Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nguyễn Thành Phát | Applied AI Engineer",
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 }
 
 export default function RootLayout({
@@ -13,15 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323:wght@400&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-mono antialiased">
-        {children}
-      </body>
+      <body className="font-mono antialiased">{children}</body>
     </html>
   )
 }

@@ -13,6 +13,8 @@ next.user-config.*
 
 # Common ignores
 node_modules/
+.pnpm-store/
 .next/
+*.tsbuildinfo
 .DS_Store
 .vercel
