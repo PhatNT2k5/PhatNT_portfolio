@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { featuredCredentials } from "@/data/portfolio"
 
 export function CRTCredentials() {
@@ -16,13 +18,13 @@ export function CRTCredentials() {
       </div>
 
       <div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px"
+        className="os-surface-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px"
         style={{ border: "1px solid var(--crt-border-col)" }}
       >
         {featuredCredentials.map((credential, index) => (
           <article
             key={credential.id}
-            className="p-6 flex flex-col"
+            className="os-surface-card p-6 flex flex-col"
             style={{ background: "var(--crt-paper)", border: "1px solid var(--crt-border-col)" }}
           >
             <div className="flex items-start justify-between gap-3 mb-4">
@@ -65,13 +67,13 @@ export function CRTCredentials() {
       </div>
 
       <div className="mt-8 text-center">
-        <a
+        <Link
           href="/credentials"
           className="inline-block text-xs tracking-[0.2em] px-6 py-3"
           style={{ border: "1px solid var(--crt-brown)", color: "var(--crt-brown-bright)" }}
         >
           [ VIEW ALL 79 CREDENTIALS ]
-        </a>
+        </Link>
       </div>
     </section>
   )

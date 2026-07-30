@@ -11,10 +11,10 @@ export function CRTProjects() {
           className="glow"
           style={{ fontFamily: "VT323, monospace", fontSize: "clamp(2.5rem,6vw,4.5rem)" }}
         >
-          SELECTED_WORK
+          PROJECTS.BAT
         </h2>
         <div className="text-xs glow-dim tracking-widest mt-1">
-          {projects.length} PROJECTS — CURRENT PORTFOLIO SELECTION
+          {projects.length} PROJECTS.BAT 
         </div>
       </div>
 
@@ -63,7 +63,7 @@ function ProjectGroup({ label, projects: projectItems }: ProjectGroupProps) {
         $ ls ./{label.toLowerCase().replaceAll(" ", "_")}
       </div>
       <div
-        className="grid grid-cols-1 md:grid-cols-2 gap-px"
+        className="os-surface-grid grid grid-cols-1 md:grid-cols-2 gap-px"
         style={{ border: "1px solid var(--crt-border-col)" }}
       >
         {projectItems.map((project) => (
@@ -125,7 +125,7 @@ function ProjectCardContent({ project, metrics, hasRepository }: ProjectCardCont
         style={{
           aspectRatio: "4/3",
           background:
-            "repeating-linear-gradient(0deg, var(--crt-paper), var(--crt-paper) 3px, rgba(100,40,0,0.07) 3px, rgba(100,40,0,0.07) 4px)",
+            "repeating-linear-gradient(0deg, var(--crt-paper), var(--crt-paper) 3px, color-mix(in srgb, var(--crt-brown) 7%, transparent) 3px, color-mix(in srgb, var(--crt-brown) 7%, transparent) 4px)",
         }}
       >
         <div
@@ -146,7 +146,7 @@ function ProjectCardContent({ project, metrics, hasRepository }: ProjectCardCont
 
         <div
           className="project-description-overlay absolute inset-0 hidden md:flex flex-col justify-end p-5 transition-opacity duration-200 overflow-y-auto"
-          style={{ background: "rgba(245,237,224,0.95)" }}
+          style={{ background: "color-mix(in srgb, var(--crt-paper) 95%, transparent)" }}
         >
           <ProjectDetails project={project} metrics={metrics} />
         </div>

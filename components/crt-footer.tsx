@@ -2,10 +2,10 @@ import { profile, socialLinks } from "@/data/portfolio"
 
 const FOOTER_NAVIGATION = [
   { label: "HOME", href: "/#home" },
+  { label: "ABOUT", href: "/#about" },
   { label: "PROJECTS", href: "/#projects" },
   { label: "EXPERIENCE", href: "/#experience" },
   { label: "RESEARCH", href: "/#research" },
-  { label: "ABOUT", href: "/#about" },
   { label: "CREDENTIALS", href: "/credentials" },
   { label: "CONTACT", href: "/#contact" },
 ] as const

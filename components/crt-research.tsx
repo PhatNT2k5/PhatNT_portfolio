@@ -34,14 +34,14 @@ export function CRTResearch() {
           <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--crt-brown)" }}>
             {publication.summary}
           </p>
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-px text-xs mb-6" style={{ background: "var(--crt-border-col)" }}>
+          <dl className="os-surface-grid grid grid-cols-1 sm:grid-cols-2 gap-px text-xs mb-6" style={{ background: "var(--crt-border-col)" }}>
             {[
               ["PUBLISHER", publication.publisher],
               ["SERIES", publication.series],
               ["PAGES", publication.pages],
               ["DOI", publication.doi],
             ].map(([label, value]) => (
-              <div key={label} className="p-3" style={{ background: "var(--crt-bg)" }}>
+              <div key={label} className="os-surface-card p-3" style={{ background: "var(--crt-bg)" }}>
                 <dt className="glow-dim mb-1">{label}</dt>
                 <dd style={{ color: "var(--crt-brown)" }}>{value}</dd>
               </div>
@@ -60,7 +60,7 @@ export function CRTResearch() {
 
         <div>
           <div className="text-xs tracking-widest glow-dim mb-4">$ cat achievements.log</div>
-          <div style={{ border: "1px solid var(--crt-border-col)" }}>
+          <div className="os-surface-grid grid" style={{ border: "1px solid var(--crt-border-col)" }}>
             {achievementItems.map((achievement) => {
               const content = (
                 <>
@@ -82,7 +82,7 @@ export function CRTResearch() {
                   href={achievement.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="block p-5"
+                  className="os-surface-card block p-5"
                   style={{ background: "var(--crt-paper)", borderBottom: "1px solid var(--crt-border-col)" }}
                 >
                   {content}
@@ -90,7 +90,7 @@ export function CRTResearch() {
               ) : (
                 <div
                   key={achievement.id}
-                  className="p-5"
+                  className="os-surface-card p-5"
                   style={{ background: "var(--crt-paper)", borderBottom: "1px solid var(--crt-border-col)" }}
                 >
                   {content}

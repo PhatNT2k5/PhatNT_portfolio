@@ -1,7 +1,10 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { Cpu } from "lucide-react"
+
 import { profile } from "@/data/portfolio"
+import { useTheme } from "@/lib/theme-context"
 
 const BOOT_LINES = [
   "PORTFOLIO OS v2026.1 — PHATNT2K5",
@@ -20,6 +23,7 @@ interface BootSequenceProps {
 }
 
 export function BootSequence({ onComplete }: BootSequenceProps) {
+  const { theme } = useTheme()
   const [lines, setLines] = useState<string[]>([])
   const [currentLine, setCurrentLine] = useState(0)
   const [displayedChars, setDisplayedChars] = useState(0)
@@ -76,6 +80,75 @@ export function BootSequence({ onComplete }: BootSequenceProps) {
     currentLine < BOOT_LINES.length
       ? BOOT_LINES[currentLine].slice(0, displayedChars)
       : ""
+  const activeLineLength = BOOT_LINES[currentLine]?.length ?? 1
+  const progress = Math.min(
+    100,
+    ((currentLine + displayedChars / activeLineLength) / BOOT_LINES.length) * 100,
+  )
+
+  if (theme !== "crt") {
+    return (
+      <div
+        className="os-launch-screen"
+        data-launch-theme={theme}
+        style={{ opacity: done ? 0 : 1, pointerEvents: done ? "none" : "all" }}
+        aria-hidden={done}
+        inert={done}
+      >
+        <div className="os-launch-card">
+          <div className="os-launch-titlebar">
+            <span className="os-launch-traffic-lights" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="os-launch-title">
+              <Cpu size={16} strokeWidth={1.7} aria-hidden="true" />
+              Phat Portfolio
+            </span>
+            <span className="os-launch-version">OS 2026.1</span>
+          </div>
+
+          <div className="os-launch-body">
+            <div className="os-launch-heading">
+              <span className="os-launch-icon" aria-hidden="true">
+                <Cpu size={30} strokeWidth={1.6} />
+              </span>
+              <span>
+                <strong>{theme === "windows" ? "Starting workspace" : "Opening workspace"}</strong>
+                <small>Initializing {profile.primaryRole.toLowerCase()} profile</small>
+              </span>
+            </div>
+
+            <div className="os-launch-console" aria-live="polite">
+              {lines.map((line) => (
+                <div key={line}>
+                  <span aria-hidden="true">✓</span>
+                  <span>{line}</span>
+                </div>
+              ))}
+              {currentLine < BOOT_LINES.length && (
+                <div className="os-launch-console-active">
+                  <span aria-hidden="true">›</span>
+                  <span>{currentText}<span className="os-launch-cursor" aria-hidden="true" /></span>
+                </div>
+              )}
+            </div>
+
+            <div className="os-launch-footer">
+              <span className="os-launch-progress" aria-hidden="true">
+                <span style={{ width: `${progress}%` }} />
+              </span>
+              <span className="os-launch-progress-label">{Math.round(progress)}%</span>
+              <button type="button" onClick={() => complete(0)} className="os-launch-skip">
+                Skip intro
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div

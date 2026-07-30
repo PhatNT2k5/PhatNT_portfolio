@@ -217,7 +217,7 @@ export function CredentialsBrowser({
       </div>
 
       {filteredCredentials.length > 0 ? (
-        <div className="grid grid-cols-1 gap-px md:grid-cols-2" style={{ background: "var(--crt-border-col)" }}>
+        <div className="os-surface-grid grid grid-cols-1 gap-px md:grid-cols-2" style={{ background: "var(--crt-border-col)" }}>
           {filteredCredentials.map((credential) => (
             <a
               key={credential.id}
@@ -225,7 +225,7 @@ export function CredentialsBrowser({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${credential.title} from ${credential.issuer} in a new tab`}
-              className="group flex min-h-56 flex-col p-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset md:p-6"
+              className="os-surface-card group flex min-h-56 flex-col p-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset md:p-6"
               style={{ background: "var(--crt-paper)" }}
             >
               <div className="mb-5 flex items-start justify-between gap-4 text-xs tracking-[0.14em]">

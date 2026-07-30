@@ -18,12 +18,11 @@ export function CRTServices() {
           SKILLS.EXE
         </h2>
         <div className="text-xs glow-dim tracking-widest mt-1">
-          CAPABILITIES AND VERIFIED TOOLING — NO PERCENTAGE BARS
         </div>
       </div>
 
       <div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px"
+        className="os-surface-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px"
         style={{ border: "1px solid var(--crt-border-col)" }}
       >
         {technicalGroups.map((skillGroup, index) => (

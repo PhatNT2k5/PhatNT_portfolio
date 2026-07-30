@@ -24,9 +24,9 @@ export const profile = {
   email: "phatnt200605@gmail.com",
   tagline: "I turn AI models and workflows into practical products people can use.",
   shortBio:
-    "",
+    "Artificial Intelligence undergraduate at FPT University (GPA 3.75/4.0) focused on building practical AI products.",
   longBio:
-    "I am an Artificial Intelligence undergraduate at FPT University with a current GPA of 3.75/4.0. My focus is applied AI: turning models, APIs, and automation workflows into products that solve real problems. I have built computer-vision systems for license plate recognition and face-based interaction, AI tools for learning and assessment, and LLM-powered automation pipelines for e-commerce content and market research. I enjoy working across the full product lifecycle—from problem framing and data/model experimentation to backend APIs, frontend experiences, evaluation, documentation, and demos. My goal is to grow into an AI engineer who can take an idea from proof of concept to a reliable, commercially useful product.",
+    "I turn computer vision, LLMs, APIs, and automation workflows into reliable end-to-end solutions—from experimentation to deployment.",
 } as const satisfies Profile
 
 export const socialLinks = [
@@ -57,7 +57,7 @@ export const hero = {
   description:
     "I am an Artificial Intelligence undergraduate at FPT University with hands-on experience in Computer Vision, OCR, AI automation, and full-stack prototyping. I build usable systems—from license plate recognition and AI-assisted learning tools to e-commerce automation workflows.",
   primaryCta: {
-    label: "View selected work",
+    label: "View Projects",
     href: "#projects",
   },
   secondaryCta: {
@@ -70,7 +70,7 @@ export const heroMetrics = [
   { value: "3.75 / 4.0", label: "Current GPA" },
   { value: "1 Springer paper", label: "Research publication" },
   { value: "4 n8n workflows", label: "AI automation internship" },
-  { value: "6 selected projects", label: "Selected applied builds" },
+  { value: "6+ projects", label: "Selected applied builds" },
 ] as const satisfies readonly HeroMetric[]
 
 export const projects = [
@@ -262,6 +262,7 @@ export const experience = [
       "Integrated LLMs, SerpAPI, webhooks, APIs, and JavaScript nodes",
       "Automated product copywriting, competitor research, trend analysis, and structured reports",
       "Contributed to interface refinement and cross-functional delivery",
+      "Participated in LotusHack and Qwen Build AI Day",
     ],
     technologies: ["n8n", "LLM APIs", "SerpAPI", "Webhooks", "REST APIs", "JavaScript"],
   },

@@ -2,7 +2,7 @@
 
 ## Preservation Contract
 
-The existing local template is the only visual source of truth. Keep its CRT, Windows XP, and Classic Mac themes; Share Tech Mono and VT323 typography; warm sepia palette; boot sequence; ticker; scanlines; cards; borders; hover treatments; spacing; and responsive grid patterns. New portfolio sections must reuse those patterns. Do not use the Daoist, Anime.js, matrix, 3D-core, or website-cloner references in the context pack.
+The CRT theme remains the original visual source of truth for its Share Tech Mono and VT323 typography, warm sepia palette, boot sequence, ticker, scanlines, cards, borders, and hover treatments. The other two themes intentionally use current platform language: Windows 11 Fluent/Mica with Segoe UI Variable, and modern macOS Liquid Glass with the system SF stack. All themes share the verified portfolio content and responsive section structure. Do not use the Daoist, Anime.js, matrix, 3D-core, or website-cloner references in the context pack.
 
 ## Current Structure
 

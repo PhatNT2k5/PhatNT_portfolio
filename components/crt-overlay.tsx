@@ -18,6 +18,7 @@ export function CRTOverlay() {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
     let animId: number | null = null
     let frame = 0
     let imageData: ImageData | null = null
@@ -51,24 +52,41 @@ export function CRTOverlay() {
       animId = requestAnimationFrame(animate)
     }
 
+    const stopAnimation = () => {
+      if (animId === null) return
+      cancelAnimationFrame(animId)
+      animId = null
+    }
+
     const handleVisibility = () => {
-      if (document.hidden && animId !== null) {
-        cancelAnimationFrame(animId)
-        animId = null
+      if (document.hidden) {
+        stopAnimation()
         return
       }
 
-      if (!document.hidden && animId === null) {
+      if (!reducedMotionQuery.matches && animId === null) {
         animate()
       }
     }
 
-    animate()
+    const handleMotionPreference = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        stopAnimation()
+        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        return
+      }
+
+      if (!document.hidden && animId === null) animate()
+    }
+
+    if (!reducedMotionQuery.matches) animate()
     document.addEventListener("visibilitychange", handleVisibility)
+    reducedMotionQuery.addEventListener("change", handleMotionPreference)
 
     return () => {
-      if (animId !== null) cancelAnimationFrame(animId)
+      stopAnimation()
       document.removeEventListener("visibilitychange", handleVisibility)
+      reducedMotionQuery.removeEventListener("change", handleMotionPreference)
     }
   }, [theme])
 

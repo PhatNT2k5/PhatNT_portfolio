@@ -1,10 +1,25 @@
 import type { Metadata } from "next"
+import { ThemeProvider } from "@/lib/theme-context"
 import "./globals.css"
 
 const siteDescription =
   "Portfolio of Nguyễn Thành Phát, an Applied AI Engineer focused on computer vision, OCR, LLM automation, MLOps, and full-stack AI product development."
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "")
+
+const themeBootstrapScript = `
+(() => {
+  try {
+    const theme = window.localStorage.getItem("phat-portfolio-theme");
+    if (theme !== "windows" && theme !== "macos") return;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.themePending = "true";
+    window.setTimeout(() => {
+      delete document.documentElement.dataset.themePending;
+    }, 1500);
+  } catch {}
+})();
+`
 
 export const metadata: Metadata = {
   metadataBase: new URL(configuredSiteUrl ?? "http://localhost:3000"),
@@ -58,8 +73,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="font-mono antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
+      </head>
+      <body className="font-mono antialiased">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   )
 }

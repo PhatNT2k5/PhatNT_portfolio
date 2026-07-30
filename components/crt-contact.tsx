@@ -101,7 +101,7 @@ export function CRTContact() {
             style={{
               border: "1px solid var(--crt-brown)",
               color: "var(--crt-brown-bright)",
-              background: "rgba(122,74,30,0.07)",
+              background: "color-mix(in srgb, var(--crt-brown) 7%, transparent)",
             }}
           >
             [ EMAIL PHAT ]

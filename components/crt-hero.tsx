@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { DigitRecognizer } from "@/components/digit-recognizer"
 import { hero, heroMetrics, profile, projects } from "@/data/portfolio"
+import { useTheme } from "@/lib/theme-context"
 
 const selectedProjectNames = projects
   .map((project) => project.title.toUpperCase())
@@ -44,7 +45,9 @@ export function CRTTicker() {
 }
 
 export function CRTHero() {
+  const { theme } = useTheme()
   const [dots, setDots] = useState("")
+  const isCrt = theme === "crt"
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {
@@ -63,7 +66,11 @@ export function CRTHero() {
         <div className="hero-workstation-grid">
           <div className="hero-identity min-w-0">
             <div className="mb-5 text-xs tracking-[0.28em] glow-dim">
-              C:\PORTFOLIO\&gt; LOADING_NGUYEN_THANH_PHAT{dots}
+              {isCrt
+                ? `C:\\PORTFOLIO> LOADING_NGUYEN_THANH_PHAT${dots}`
+                : theme === "windows"
+                  ? `Phat Portfolio  /  Overview${dots}`
+                  : `Phat Portfolio  ·  Overview${dots}`}
             </div>
 
             <h1 className="mb-5" aria-label="Phat Nguyen">
@@ -100,62 +107,44 @@ export function CRTHero() {
                 letterSpacing: "0.18em",
               }}
             >
-              {profile.primaryRole.toUpperCase()}
+              {isCrt ? profile.primaryRole.toUpperCase() : profile.primaryRole}
             </div>
 
             <p className="mb-6 max-w-xl text-xs leading-relaxed tracking-[0.12em] glow-dim sm:text-sm">
-              ◆ {hero.headline.toUpperCase()}
+              {isCrt ? `◆ ${hero.headline.toUpperCase()}` : hero.headline}
             </p>
+
+            <div className="hero-intro min-w-0">
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={hero.primaryCta.href}
+                  className="hero-cta-primary px-5 py-3 text-xs tracking-[0.18em] transition-all duration-100"
+                  style={{
+                    border: "1px solid var(--crt-brown)",
+                    color: "var(--crt-brown-bright)",
+                    background: "color-mix(in srgb, var(--crt-brown) 7%, transparent)",
+                  }}
+                >
+                  {isCrt ? `[ ${hero.primaryCta.label.toUpperCase()} ]` : hero.primaryCta.label}
+                </a>
+                <a
+                  href={hero.secondaryCta.href}
+                  className="hero-cta-secondary px-5 py-3 text-xs tracking-[0.18em] transition-all duration-100"
+                  style={{
+                    border: "1px solid var(--crt-border-col)",
+                    color: "var(--crt-brown-dim)",
+                    background: "transparent",
+                  }}
+                >
+                  {isCrt ? `[ ${hero.secondaryCta.label.toUpperCase()} ]` : hero.secondaryCta.label}
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="hero-digit-demo min-w-0">
             <DigitRecognizer />
           </div>
-
-          <div className="hero-intro min-w-0">
-            <div
-              className="crt-border mb-7 max-w-xl p-5 text-left text-sm leading-relaxed"
-              style={{ background: "var(--crt-paper)" }}
-            >
-              <div className="mb-2">
-                <span style={{ color: "var(--crt-brown-dim)" }}>$</span>{" "}
-                <span className="glow-sm">whoami</span>
-              </div>
-              <p className="mb-3" style={{ color: "var(--crt-brown)" }}>
-                {hero.description}
-              </p>
-              <div className="text-xs" style={{ color: "var(--crt-brown-dim)" }}>
-                $ echo &quot;{profile.tagline}&quot;
-                <span className="ml-1 cursor" aria-hidden="true" />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={hero.primaryCta.href}
-                className="hero-cta-primary px-5 py-3 text-xs tracking-[0.18em] transition-all duration-100"
-                style={{
-                  border: "1px solid var(--crt-brown)",
-                  color: "var(--crt-brown-bright)",
-                  background: "color-mix(in srgb, var(--crt-brown) 7%, transparent)",
-                }}
-              >
-                [ {hero.primaryCta.label.toUpperCase()} ]
-              </a>
-              <a
-                href={hero.secondaryCta.href}
-                className="hero-cta-secondary px-5 py-3 text-xs tracking-[0.18em] transition-all duration-100"
-                style={{
-                  border: "1px solid var(--crt-border-col)",
-                  color: "var(--crt-brown-dim)",
-                  background: "transparent",
-                }}
-              >
-                [ {hero.secondaryCta.label.toUpperCase()} ]
-              </a>
-            </div>
-          </div>
-
         </div>
 
         <dl
@@ -165,7 +154,7 @@ export function CRTHero() {
           {heroMetrics.map((metric) => (
             <div key={metric.label} className="min-w-0 p-4" style={{ background: "var(--crt-paper)" }}>
               <dt className="mb-1 text-[0.62rem] tracking-[0.13em]" style={{ color: "var(--crt-brown-dim)" }}>
-                {metric.label.toUpperCase()}
+                {isCrt ? metric.label.toUpperCase() : metric.label}
               </dt>
               <dd
                 className="break-words glow-sm"

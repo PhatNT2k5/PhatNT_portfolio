@@ -5,7 +5,7 @@ Personal portfolio for **Nguyễn Thành Phát (Phat Nguyen)**, an Applied AI En
 ## Stack
 
 - Next.js 16 App Router, React 19, and strict TypeScript
-- Tailwind CSS 4 with the existing CRT, Windows XP, and Classic Mac themes
+- Tailwind CSS 4 with CRT, Windows 11 Fluent/Mica, and modern macOS Liquid Glass themes
 - Radix UI primitives and Lucide icons
 - Static, typed portfolio content and Coursera credential data
 - Interactive handwritten-digit demo using a 28×28 CNN exported to ONNX and executed locally with WebAssembly

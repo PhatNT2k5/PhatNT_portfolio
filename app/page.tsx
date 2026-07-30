@@ -1,16 +1,16 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ThemeProvider, useTheme } from "@/lib/theme-context"
+import { useTheme } from "@/lib/theme-context"
 import { ThemeSwitcher, ThemeTransition } from "@/components/theme-switcher"
 import { CRTOverlay } from "@/components/crt-overlay"
 import { BootSequence } from "@/components/boot-sequence"
 import { CRTNav } from "@/components/crt-nav"
 import { CRTTicker, CRTHero } from "@/components/crt-hero"
+import { CRTAbout } from "@/components/crt-about"
 import { CRTProjects } from "@/components/crt-projects"
 import { CRTExperience } from "@/components/crt-experience"
 import { CRTResearch } from "@/components/crt-research"
-import { CRTAbout } from "@/components/crt-about"
 import { CRTServices } from "@/components/crt-services"
 import { CRTCredentials } from "@/components/crt-credentials"
 import { CRTContact } from "@/components/crt-contact"
@@ -39,7 +39,6 @@ const personStructuredData = {
 function SiteContent() {
   const [booted, setBooted] = useState(false)
   const { theme } = useTheme()
-  const navHeight = theme === "xp" ? "72px" : theme === "mac" ? "26px" : "64px"
 
   useEffect(() => {
     if (!booted) return
@@ -95,21 +94,21 @@ function SiteContent() {
       >
         <CRTNav />
 
-        <div style={{ paddingTop: navHeight }}>
+        <div style={{ paddingTop: "var(--shell-nav-height)" }}>
           <CRTTicker />
         </div>
 
         <CRTHero />
+
+        <CRTAbout />
+
+        <CRTServices />
 
         <CRTProjects />
 
         <CRTExperience />
 
         <CRTResearch />
-
-        <CRTAbout />
-
-        <CRTServices />
 
         <CRTCredentials />
 
@@ -121,9 +120,5 @@ function SiteContent() {
 }
 
 export default function Home() {
-  return (
-    <ThemeProvider>
-      <SiteContent />
-    </ThemeProvider>
-  )
+  return <SiteContent />
 }

@@ -1,5 +1,7 @@
 "use client"
 
+import Image from "next/image"
+
 import { education, heroMetrics, profile } from "@/data/portfolio"
 
 const currentEducation = education[0]
@@ -26,40 +28,80 @@ export function CRTAbout() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
         <div>
-          <div
-            className="p-6 crt-border text-sm leading-relaxed space-y-4 mb-8"
-            style={{ background: "var(--crt-paper)", color: "var(--crt-brown)" }}
-          >
-            <div className="text-xs tracking-widest glow-dim mb-2">$ cat bio.txt</div>
-            <p>{profile.shortBio}</p>
-            <p>{profile.longBio}</p>
-            <p style={{ color: "var(--crt-brown-dim)" }}>
-              {currentEducation.program} at {currentEducation.institution} · Current GPA {currentEducation.gpa} · {currentEducation.location}
-            </p>
-            <div className="pt-3" style={{ borderTop: "1px solid var(--crt-border-col)" }}>
-              <span
-                className="inline-flex items-center gap-2 text-xs tracking-widest"
-                style={{ color: "var(--crt-amber)" }}
-              >
-                <span
-                  className="inline-block w-1.5 h-1.5 rounded-full"
-                  style={{
-                    background: "var(--crt-amber)",
-                    boxShadow: "0 0 6px var(--crt-amber)",
-                    animation: "blink 2s step-start infinite",
-                  }}
-                  aria-hidden="true"
+          <div className="about-intro-grid">
+            <figure className="about-portrait">
+              <div className="about-portrait-titlebar" aria-hidden="true">
+                <span className="about-portrait-app-icon">PN</span>
+                <span className="about-portrait-traffic-lights">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <span className="about-portrait-title about-portrait-title-crt">
+                  SUBJECT_01.JPG
+                </span>
+                <span className="about-portrait-title about-portrait-title-windows">
+                  Profile.jpg — Photos
+                </span>
+                <span className="about-portrait-title about-portrait-title-macos">
+                  Phat Nguyen
+                </span>
+                <span className="about-portrait-index">01</span>
+              </div>
+
+              <div className="about-portrait-image">
+                <Image
+                  src="/phat-nguyen-profile.png"
+                  alt="Phat Nguyen, Applied AI Engineer"
+                  width={1235}
+                  height={1274}
+                  sizes="(max-width: 639px) 390px, (max-width: 1023px) 480px, 360px"
+                  className="about-portrait-photo"
                 />
-                BASED IN VIETNAM — OPEN TO APPLIED AI OPPORTUNITIES
-              </span>
+                <span className="about-portrait-reticle" aria-hidden="true" />
+              </div>
+
+              <figcaption className="about-portrait-caption">
+                <span>PHAT_NGUYEN</span>
+                <span>APPLIED_AI</span>
+              </figcaption>
+            </figure>
+
+            <div
+              className="about-bio-card p-6 crt-border text-sm leading-relaxed space-y-4"
+              style={{ background: "var(--crt-paper)", color: "var(--crt-brown)" }}
+            >
+              <div className="text-xs tracking-widest glow-dim mb-2">$ cat bio.txt</div>
+              <p>{profile.shortBio}</p>
+              <p>{profile.longBio}</p>
+              <p style={{ color: "var(--crt-brown-dim)" }}>
+                {currentEducation.program} · {currentEducation.institution} · {currentEducation.location}
+              </p>
+              <div className="pt-3" style={{ borderTop: "1px solid var(--crt-border-col)" }}>
+                <span
+                  className="inline-flex items-center gap-2 text-xs tracking-widest"
+                  style={{ color: "var(--crt-amber)" }}
+                >
+                  <span
+                    className="inline-block w-1.5 h-1.5 rounded-full"
+                    style={{
+                      background: "var(--crt-amber)",
+                      boxShadow: "0 0 6px var(--crt-amber)",
+                      animation: "blink 2s step-start infinite",
+                    }}
+                    aria-hidden="true"
+                  />
+                  BASED IN VIETNAM — OPEN TO APPLIED AI OPPORTUNITIES
+                </span>
+              </div>
             </div>
           </div>
 
-          <dl className="grid grid-cols-2 gap-0" style={{ border: "1px solid var(--crt-border-col)" }}>
+          <dl className="os-surface-grid grid grid-cols-2 gap-0" style={{ border: "1px solid var(--crt-border-col)" }}>
             {heroMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="p-4"
+                className="os-surface-card p-4"
                 style={{
                   borderRight: "1px solid var(--crt-border-col)",
                   borderBottom: "1px solid var(--crt-border-col)",
@@ -81,11 +123,11 @@ export function CRTAbout() {
           <div className="text-xs tracking-widest glow-dim mb-4">
             $ ls ./focus — {FOCUS_AREAS.filter((area) => area.status === "ACTIVE").length} ACTIVE
           </div>
-          <div className="space-y-0" style={{ border: "1px solid var(--crt-border-col)" }}>
+          <div className="os-surface-grid grid space-y-0" style={{ border: "1px solid var(--crt-border-col)" }}>
             {FOCUS_AREAS.map((area) => (
               <div
                 key={area.name}
-                className="crt-hover-row p-4 group transition-all duration-100"
+                className="os-surface-card crt-hover-row p-4 group transition-all duration-100"
                 style={{ borderBottom: "1px solid var(--crt-border-col)", background: "var(--crt-paper)" }}
               >
                 <div className="flex items-center justify-between gap-4">
